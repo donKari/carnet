@@ -491,6 +491,23 @@ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood){animation:v
 .skel .td-hi{opacity:.5}
 .empty svg{opacity:.55; margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood),.skel .td-big,.skel .td-macros,.fsum.pop{animation:none!important} .toast{transition:none} }
+
+/* ===== Assiette : recherche centrale, favoris repliables, repas types, stepper ===== */
+.searchbox{display:flex; align-items:center; gap:10px; min-height:58px; padding:0 16px; border:1px solid var(--accent); border-radius:14px; background:var(--surface-2); color:var(--muted)}
+.searchbox:focus-within{outline:2px solid var(--focus); color:var(--ink)}
+.searchbox svg{flex:none}
+.searchbox input{flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--ink); font-size:18px; padding:12px 0}
+.btnrow{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.btnrow .btn.ghost{min-height:44px; padding:0 8px; font-size:14px}
+.fold{width:100%; min-height:36px; padding:6px 0; border:0; background:none; text-align:left; color:var(--muted); font:inherit; font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; cursor:pointer}
+.swatches{display:flex; flex-wrap:wrap; gap:10px}
+.sw-btn{width:34px; height:34px; border-radius:50%; border:2px solid var(--line); color:var(--muted); font-size:14px; cursor:pointer; padding:0}
+.sw-btn[aria-pressed="true"]{border-color:var(--ink); box-shadow:0 0 0 2px var(--bg)}
+.pi-g.pc{padding:3px; gap:2px; border-radius:999px; min-height:40px}
+.pi-g.pc .pi-step{width:32px; height:32px; border:0; border-radius:50%; background:var(--surface); color:var(--muted); font-size:18px; font-weight:400; line-height:1; display:inline-flex; align-items:center; justify-content:center; padding:0; transition:background .15s,color .15s,transform .1s}
+.pi-g.pc .pi-step:active{background:var(--accent); color:var(--on-accent); transform:scale(.92)}
+.pi-g.pc input{width:46px; font-size:17px}
+.pi-g.pc > span{padding:0 10px 0 2px; font-size:13px}
 </style>
 
 <div class="app">
@@ -830,26 +847,29 @@ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood){animation:v
 
       <div class="fsum" id="fsum"><div class="ring sm" style="--rc:var(--accent)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rg-bg" cx="50" cy="50" r="44"/><circle class="rg-fg" id="rgFS" cx="50" cy="50" r="44" pathLength="100"/></svg><div class="rc"><b id="fsPct">0%</b></div></div><div class="fs-tx"><b id="fsK">0 kcal</b><span id="fsM">P 0 · G 0 · L 0 g</span></div></div>
       <section class="card food-add" aria-labelledby="hFood">
-        <div class="card-head"><h2 id="hFood">Ajouter un aliment</h2><span class="hint" id="foodCount"></span></div>
+        <div class="card-head"><h2 id="hFood">Qu’as-tu mangé ?</h2><span class="hint" id="foodCount"></span></div>
         <div class="form">
-          <div class="field">
-            <label for="mDate">Jour</label>
-            <div class="inp plain"><input type="date" id="mDate"></div>
+          <div class="searchbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="foodQ" placeholder="Ajouter un aliment…" aria-label="Ajouter un aliment" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>
+          <div class="pair">
+            <div class="field"><label for="foodGrp">Catégorie</label><select class="sel" id="foodGrp"></select></div>
+            <div class="field"><label for="mDate">Jour</label><div class="inp plain"><input type="date" id="mDate"></div></div>
           </div>
+          <div class="btnrow" id="addRow"><button class="btn ghost" type="button" id="customOpen">＋ Créer mon aliment</button><button class="btn ghost" type="button" id="cbOpen">＋ Créer un repas type</button></div>
           <div class="field" id="comboBox">
             <span class="label">Mes repas types</span>
             <ul class="foodlist" id="comboList"></ul>
-            <p class="hint" id="comboHint">Compose ton assiette puis enregistre-la comme repas type (ex. « petit-déj habituel ») pour la rajouter en un tap.</p>
+            <p class="hint" id="comboHint">Crée un repas type pour ajouter plusieurs aliments en un seul tap.</p>
           </div>
-          <div class="field">
-            <label for="foodQ">Rechercher</label>
-            <div class="inp plain"><input type="search" id="foodQ" placeholder="Poulet, riz, banane…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></div>
+          <div class="pickbox" id="cbBuild" hidden>
+            <div class="pick-name">Nouveau repas type</div>
+            <p class="hint">Cherche des aliments dans la barre ci-dessus et ajoute-les avec leur quantité : ils iront dans ce repas type.</p>
+            <ul class="list" id="cbItems"></ul>
+            <p class="hint" id="cbTot"></p>
+            <div class="field"><label for="cbName">Nom</label><div class="inp plain"><input type="text" id="cbName" maxlength="30" placeholder="Ex. Petit-déj habituel" autocomplete="off"></div></div>
+            <div class="field"><span class="label">Couleur</span><div class="swatches" id="cbColors"></div></div>
+            <div class="actions"><button class="btn" type="button" id="cbSave">Enregistrer</button><button class="btn ghost" type="button" id="cbCancel">Annuler</button></div>
+            <p class="msg" id="cbMsg" role="status" aria-live="polite"></p>
           </div>
-          <div class="field">
-            <label for="foodGrp">Catégorie</label>
-            <select class="sel" id="foodGrp"></select>
-          </div>
-          <button class="btn ghost" type="button" id="customOpen">＋ Créer mon aliment</button>
           <div class="pickbox" id="customBox" hidden>
             <div class="pick-name" id="cTitle">Nouvel aliment</div>
             <p class="hint">Valeurs pour 100 g, comme sur l’étiquette du produit.</p>
@@ -920,10 +940,6 @@ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood){animation:v
           <button class="btn" type="button" id="plateToEntry" disabled>Reporter dans mes macros</button>
           <button class="btn ghost" type="button" id="plateCopy" disabled>Copier la veille</button>
           <button class="btn ghost danger" type="button" id="plateClear" disabled>Vider l’assiette</button>
-        </div>
-        <div class="combosave">
-          <div class="inp plain"><input type="text" id="comboName" maxlength="30" placeholder="Nom du repas type (ex. Petit-déj habituel)" aria-label="Nom du repas type"></div>
-          <button class="btn ghost" type="button" id="comboSave" disabled>Enregistrer comme repas type</button>
         </div>
         <p class="msg" id="plateMsg" role="status" aria-live="polite"></p>
       </section>
@@ -1253,7 +1269,7 @@ function cleanCombos(o){
     var items=[];
     cb.items.slice(0,60).forEach(function(x){ var it=cleanItem(x); if(it) items.push(it); });
     var name=String(cb.name==null?"":cb.name).replace(/\s+/g," ").trim().slice(0,30);
-    if(name&&items.length) out.push({id:String(cb.id||("c"+Date.now().toString(36)+out.length)).slice(0,20), name:name, items:items, updatedAt:Number(cb.updatedAt)||0});
+    if(name&&items.length) out.push({id:String(cb.id||("c"+Date.now().toString(36)+out.length)).slice(0,20), name:name, items:items, color:/^t(?:[1-9]|10)$/.test(cb.color)?cb.color:"", updatedAt:Number(cb.updatedAt)||0});
   });
   return out;
 }
@@ -2587,16 +2603,21 @@ function foodRow(i){
 }
 function renderFoodList(){
   var pickOn=state.pick>=0, ul=$("foodList"), more=$("foodMore");
-  var cOn=state.cust!=null; $("customBox").hidden=!cOn; $("customOpen").hidden=cOn||pickOn; $("foodPick").hidden=!pickOn; ul.hidden=pickOn||cOn; more.hidden=pickOn||cOn; $("comboBox").hidden=pickOn||cOn; if(cOn) pickOn=true;
+  var cOn=state.cust!=null; $("customBox").hidden=!cOn; $("addRow").hidden=cOn||pickOn||!!state.cb; $("cbBuild").hidden=!state.cb||cOn; $("foodPick").hidden=!pickOn; ul.hidden=pickOn||cOn; more.hidden=pickOn||cOn; $("comboBox").hidden=pickOn||cOn||!!state.cb; if(cOn) pickOn=true;
   if(pickOn) return;
   ul.textContent="";
   var q=norm($("foodQ").value), grp=Number($("foodGrp").value);
   if(!q&&grp<0){
     var P=state.prefs, seen={}, n=0;
-    var sect=function(title,ids){
+    var sect=function(title,ids,fold){
       var rows=ids.map(idxOf).filter(function(i){ return i>=0; });
       if(!rows.length) return;
-      ul.appendChild(mk("li","fhead",title));
+      var h=mk("li","fhead");
+      if(fold){
+        var tb=mk("button","fold",title+" ("+rows.length+") "+(state.favHide?"▸":"▾")); tb.type="button"; tb.dataset.fold="1"; tb.setAttribute("aria-expanded",String(!state.favHide));
+        h.appendChild(tb); ul.appendChild(h);
+        if(state.favHide){ n+=rows.length; return; }
+      } else { h.textContent=title; ul.appendChild(h); }
       rows.forEach(function(i){ ul.appendChild(foodRow(i)); n++; });
     };
     var favs=P.fav.slice().sort(function(a,b){ return ((P.use[b]||{c:0}).c)-((P.use[a]||{c:0}).c); });
@@ -2607,8 +2628,8 @@ function renderFoodList(){
     var rec=ks.filter(function(id){ return !seen[id]; }).sort(function(a,b){ return P.use[b].t-P.use[a].t; }).slice(0,8);
     rec.forEach(function(id){ seen[id]=1; });
     var mine=state.customs.map(function(c){ return c.id; }).filter(function(id){ return !seen[id]; }).slice(0,15);
-    sect("★ Favoris",favs); sect("Souvent mangés",often); sect("Récents",rec); sect("Mes aliments",mine);
-    more.textContent=n?"Ou tape le nom d’un aliment, ou choisis une catégorie.":"Tape le nom d’un aliment (poulet, riz, banane…) ou choisis une catégorie. Appuie sur ☆ pour mettre un aliment en favori ; tes aliments fréquents remonteront ici.";
+    sect("★ Favoris",favs,true); sect("Souvent mangés",often); sect("Récents",rec); sect("Mes aliments",mine);
+    more.textContent=n?"":"Tape le nom d’un aliment pour commencer. Appuie sur ☆ pour le mettre en favori.";
     return;
   }
   var res=searchFoods(q,grp);
@@ -2643,7 +2664,7 @@ function updatePickPrev(){
 }
 function openPick(i){
   var f=FOODS[i]; if(!f) return;
-  state.pick=i; state.cust=null; msg("foodMsg","");
+  state.pick=i; state.cust=null; msg("foodMsg",""); $("pickAdd").textContent=state.cb?"Ajouter au repas type":"Ajouter à mon assiette";
   $("pickName").textContent=f[1];
   $("pickBase").textContent="Pour 100 g : "+nf0.format(f[2])+" kcal · "+macroLine(f[3],f[4],f[5]);
   var pcs=PIECES[f[0]], sel=$("pickU"), use=state.prefs.use[String(f[0])], v="g", qty=null;
@@ -2697,7 +2718,6 @@ function renderPlate(){
   });
   $("plateToEntry").disabled=!items.length;
   $("plateClear").disabled=!items.length;
-  $("comboSave").disabled=!items.length;
   renderBars(t,kc); updateCopy(); renderFsum(t,kc);
   $("plateClear").textContent=state.confirmClear?"Oui, vider":"Vider l’assiette";
   renderToday();
@@ -2743,7 +2763,7 @@ function renderCombos(){
   $("comboHint").hidden=list.length>0;
   list.forEach(function(cb){
     var t=totalsOf(cb.items), li=mk("li","crow"), b=mk("button","cbtn"), main=mk("span","fi-main");
-    b.type="button"; b.dataset.add=cb.id;
+    b.type="button"; b.dataset.add=cb.id; if(cb.color) b.style.borderLeftColor="var(--"+cb.color+")";
     main.appendChild(mk("span","fi-name",cb.name));
     main.appendChild(mk("span","fi-sub",cb.items.length+" aliment"+(cb.items.length>1?"s":"")+" · "+nf0.format(Math.round(t.k))+" kcal · "+macroLine(t.p,t.c,t.f)));
     b.appendChild(main); b.appendChild(mk("span","cplus","+"));
@@ -2798,6 +2818,12 @@ async function addPicked(){
   if(!(g>0)||g>5000) return msg("foodMsg","Indique une quantité inférieure à 5 000 g.","bad");
   var items=cloneItems(), it={id:String(f[0]),n:f[1],k:f[2],p:f[3],c:f[4],f:f[5],g:g};
   if(un){ it.q=Math.round(q*100)/100; it.ug=un.g; it.ul=un.l; it.up=un.pl; }
+  if(state.cb){
+    if(state.cb.items.length>=60) return msg("foodMsg","60 aliments au maximum dans un repas type.","bad");
+    state.cb.items.push(it); state.pick=-1; $("foodQ").value="";
+    renderFoodList(); renderCbBuild();
+    return msg("foodMsg","Ajouté au repas type : "+(f[1].length>40?f[1].slice(0,38)+"…":f[1])+".","ok");
+  }
   items.push(it);
   state.confirmClear=false;
   var ok=await commitMeal(items,"");
@@ -2820,6 +2846,7 @@ function initFoodUI(){
 $("foodQ").addEventListener("input",function(){ state.pick=-1; msg("foodMsg",""); renderFoodList(); });
 $("foodGrp").addEventListener("change",function(){ state.pick=-1; msg("foodMsg",""); renderFoodList(); });
 $("foodList").addEventListener("click",function(ev){
+  var fd=ev.target.closest("button[data-fold]"); if(fd){ state.favHide=!state.favHide; lsSet("lkn-favhide",state.favHide?"1":"0"); renderFoodList(); return; }
   var s=ev.target.closest("button[data-star]"); if(s){ toggleFav(s.dataset.star); return; }
   var e=ev.target.closest("button[data-edit]"); if(e){ openCustom(e.dataset.edit); return; }
   var b=ev.target.closest("button[data-i]"); if(b) openPick(Number(b.dataset.i));
@@ -2863,22 +2890,62 @@ $("plateList").addEventListener("change",function(ev){
   }
   commitMeal(items,"");
 });
-$("comboSave").addEventListener("click",async function(){
-  var items=mealItems(); if(!items.length) return;
-  var name=$("comboName").value.replace(/\s+/g," ").trim().slice(0,30);
-  if(!name) return msg("plateMsg","Donne un nom à ton repas type (ex. Petit-déj habituel).","bad");
-  if(store.mode==="pending") return msg("plateMsg","Connexion en cours, réessaie dans un instant.","bad");
+/* Créateur de repas type */
+var CB_COLORS=["t1","t2","t3","t4","t5","t6","t7","t8"];
+function renderCbBuild(){
+  var cb=state.cb; if(!cb) return;
+  var ul=$("cbItems"); ul.textContent="";
+  cb.items.forEach(function(x,i){
+    var r=x.g/100, li=mk("li","pitem"), top=mk("div","pi-top"), del=mk("button","pi-del","✕");
+    del.type="button"; del.dataset.cbdel=String(i); del.setAttribute("aria-label","Retirer "+x.n);
+    top.appendChild(mk("span","pi-name",x.n)); top.appendChild(del);
+    var q=x.ug!=null?fmtQ(x.q)+" "+(x.q>1?x.up:x.ul)+" (≈ "+nfM.format(x.g)+" g)":nfM.format(x.g)+" g";
+    li.appendChild(top); li.appendChild(mk("div","pi-vals",q+" · "+nf0.format(Math.round(x.k*r))+" kcal · "+macroLine(x.p*r,x.c*r,x.f*r)));
+    ul.appendChild(li);
+  });
+  var t=totalsOf(cb.items);
+  $("cbTot").textContent=cb.items.length?cb.items.length+" aliment"+(cb.items.length>1?"s":"")+" · "+nf0.format(Math.round(t.k))+" kcal · "+macroLine(t.p,t.c,t.f):"Aucun aliment pour l’instant.";
+  var sw=$("cbColors"); sw.textContent="";
+  [""].concat(CB_COLORS).forEach(function(c){
+    var b=mk("button","sw-btn",c?"":"∅"); b.type="button"; b.dataset.col=c;
+    b.setAttribute("aria-pressed",String(cb.color===c)); b.setAttribute("aria-label",c?"Couleur "+c.slice(1):"Sans couleur");
+    if(c) b.style.background="var(--"+c+")";
+    sw.appendChild(b);
+  });
+}
+function openCb(){
+  state.cb={color:"t2",items:[]}; state.pick=-1; state.cust=null; msg("foodMsg",""); msg("cbMsg","");
+  $("cbName").value=""; renderFoodList(); renderCbBuild();
+  try{ $("cbBuild").scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+}
+function closeCb(){
+  state.cb=null; state.pick=-1; $("pickAdd").textContent="Ajouter à mon assiette";
+  renderFoodList(); renderCombos();
+}
+$("cbOpen").addEventListener("click",openCb);
+$("cbCancel").addEventListener("click",closeCb);
+$("cbItems").addEventListener("click",function(ev){
+  var d=ev.target.closest("button[data-cbdel]"); if(!d||!state.cb) return;
+  state.cb.items.splice(Number(d.dataset.cbdel),1); renderCbBuild();
+});
+$("cbColors").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-col]"); if(!b||!state.cb) return;
+  state.cb.color=b.dataset.col; renderCbBuild();
+});
+$("cbSave").addEventListener("click",async function(){
+  var cb=state.cb; if(!cb) return;
+  var name=$("cbName").value.replace(/\s+/g," ").trim().slice(0,30);
+  if(!cb.items.length) return msg("cbMsg","Ajoute au moins un aliment.","bad");
+  if(!name) return msg("cbMsg","Donne un nom à ton repas type.","bad");
+  if(store.mode==="pending") return msg("cbMsg","Connexion en cours, réessaie dans un instant.","bad");
   var list=state.combos.slice(), lower=name.toLowerCase(), ex=-1;
   list.forEach(function(c,i){ if(c.name.toLowerCase()===lower) ex=i; });
-  var rec={id:ex>=0?list[ex].id:"c"+Date.now().toString(36), name:name, items:cloneItems(), updatedAt:Date.now()};
+  var rec={id:ex>=0?list[ex].id:"c"+Date.now().toString(36), name:name, color:cb.color, items:cb.items.map(cloneItem), updatedAt:Date.now()};
   if(ex>=0) list[ex]=rec;
-  else { if(list.length>=30) return msg("plateMsg","30 repas types au maximum.","bad"); list.push(rec); }
-  try{
-    await saveCombos(list);
-    $("comboName").value="";
-    msg("plateMsg","Repas type « "+name+" » enregistré"+(ex>=0?" (remplacé)":"")+".","ok");
-  }catch(err){ msg("plateMsg","Impossible d’enregistrer. Réessaie dans un instant.","bad"); }
-  renderCombos();
+  else { if(list.length>=30) return msg("cbMsg","30 repas types au maximum.","bad"); list.push(rec); }
+  try{ await saveCombos(list); }catch(err){ return msg("cbMsg","Impossible d’enregistrer. Réessaie dans un instant.","bad"); }
+  closeCb();
+  msg("foodMsg","Repas type « "+name+" » enregistré"+(ex>=0?" (remplacé)":"")+".","ok");
 });
 $("comboList").addEventListener("click",async function(ev){
   var d=ev.target.closest("button[data-del]");
@@ -3033,6 +3100,7 @@ document.addEventListener("visibilitychange",function(){
 
 /* ---------- Retour visuel, états vides, résumé de l'assiette ---------- */
 var toastT=null, lastKc=null;
+state.favHide=lsGet("lkn-favhide")==="1";
 function feedback(text,cls){
   try{ if(navigator.vibrate) navigator.vibrate(cls==="bad"?[30,40,30]:12); }catch(e){}
   var t=$("toast"); if(!t) return;
