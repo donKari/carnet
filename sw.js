@@ -1,7 +1,7 @@
 /* Service worker LKN Makro : permet l'ouverture hors ligne.
    Changer CACHE (ex. "lkn-v2") force le rafraîchissement des fichiers en cache. */
-var CACHE = "lkn-v1";
-var LOCAL = ["./LKN_Makro.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+var CACHE = "lkn-v2";
+var LOCAL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 var CDN = [
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js",
@@ -40,7 +40,7 @@ self.addEventListener("fetch", function (e) {
         return res;
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (m) {
-          return m || (req.mode === "navigate" ? caches.match("./LKN_Makro.html") : undefined);
+          return m || (req.mode === "navigate" ? caches.match("./") : undefined);
         });
       })
     );
