@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#000;color:#fff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>try{var __t=localStorage.getItem("lkn-theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,7 +258,7 @@ td .tag{margin-left:6px}
 h1.logo{margin:0; line-height:0}
 .idslot{display:flex; flex-direction:column; align-items:center}
 .welcome{width:100%; max-width:340px; margin:0 auto; text-align:center; padding:18px 18px 16px; border:1px solid var(--line); border-radius:16px;
-  background:radial-gradient(120% 90% at 50% 0%,#1d1e22 0%,var(--surface) 70%); box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+  background:radial-gradient(120% 90% at 50% 0%,var(--surface-2) 0%,var(--surface) 70%); box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
 .tagline{font-family:var(--f-display); font-weight:700; font-size:21px; line-height:1.2; letter-spacing:.02em; text-transform:uppercase;
   background:var(--chrome); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent}
 .tagline span{letter-spacing:.08em}
@@ -268,9 +269,9 @@ h1.logo{margin:0; line-height:0}
 .gbtn:disabled{opacity:.6; cursor:default}
 .gbtn svg{flex:none}
 .me{display:flex; align-items:center; justify-content:center; gap:12px}
-.avatar{position:relative; width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); box-shadow:0 0 0 3px #000,0 0 18px rgba(211,214,220,.22); flex:none}
+.avatar{position:relative; width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); box-shadow:0 0 0 3px var(--bg),0 0 18px var(--ext); flex:none}
 .av-wrap{position:relative; flex:none; display:flex}
-.av-wrap::after{content:""; position:absolute; right:1px; bottom:1px; width:13px; height:13px; border-radius:50%; background:var(--good); border:2px solid #000}
+.av-wrap::after{content:""; position:absolute; right:1px; bottom:1px; width:13px; height:13px; border-radius:50%; background:var(--good); border:2px solid var(--bg)}
 .av-fallback{display:flex; align-items:center; justify-content:center; background:var(--chrome-btn); color:var(--on-accent); font-family:var(--f-display); font-weight:700; font-size:24px}
 .me-tx{display:flex; flex-direction:column; line-height:1.2; text-align:left}
 .me-tx b{font-family:var(--f-display); font-size:19px; font-weight:600; letter-spacing:.02em}
@@ -354,9 +355,70 @@ h2{font-size:18px; letter-spacing:.07em}
 .chip-btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip-btn:active{background:var(--surface-2)}
 .chip-btn:disabled{opacity:.6;cursor:default}
+
+/* ---------- Packs graphiques (thèmes) ---------- */
+[data-theme="argent"]{--bg:#000000;--surface:#0e0f11;--surface-2:#18191c;--ink:#eceef2;--muted:#8f939c;--line:#2a2c31;--accent:#d3d6dc;--on-accent:#0a0a0b;--chrome:linear-gradient(180deg,#ffffff 0%,#c4c7ce 48%,#8d9098 52%,#e3e5e9 100%);--chrome-btn:linear-gradient(180deg,#f6f7f9 0%,#c2c5cc 55%,#9da0a8 100%);--ext:#44464c;--weight:#f2f3f5;--kcal:#9a9ea8;--c-prot:#f0f1f4;--c-carb:#9a9ea8;--c-fat:#5f636c;--good:#8fd6a9;--danger:#ff7b72;--focus:#e6e8ec;--note-bg:#1c1d20;--note-ink:#d9dbe0;--shade:#15161a;--logo-filter:none;--logo-blend:screen;color-scheme:dark;--f-display:'Oxanium','Arial Narrow',system-ui,sans-serif;}
+[data-theme="or"]{--bg:#050400;--surface:#100e08;--surface-2:#1a170d;--ink:#f4eddc;--muted:#9d927a;--line:#2e2a1c;--accent:#e2b84d;--on-accent:#1a1200;--chrome:linear-gradient(180deg,#fff6d2 0%,#e0b64a 48%,#9a6f12 52%,#f3dc92 100%);--chrome-btn:linear-gradient(180deg,#fbe9a6 0%,#e0b64a 55%,#a97c18 100%);--ext:#4d3b10;--weight:#fff1c2;--kcal:#c89b34;--c-prot:#ffeeb8;--c-carb:#d9a93c;--c-fat:#8a6a22;--good:#a8d88a;--danger:#ff8266;--focus:#f3dc92;--note-bg:#1f1b0e;--note-ink:#eadfbf;--shade:#17130a;--logo-filter:sepia(1) saturate(3) hue-rotate(-8deg) brightness(1.1);--logo-blend:screen;color-scheme:dark;--f-display:'Oxanium','Arial Narrow',system-ui,sans-serif;}
+[data-theme="neon"]{--bg:#05060f;--surface:#0b0d1a;--surface-2:#141730;--ink:#e9edff;--muted:#8a90b8;--line:#22274a;--accent:#4de3ff;--on-accent:#03101a;--chrome:linear-gradient(180deg,#e8fdff 0%,#4de3ff 48%,#7a4dff 52%,#c9a8ff 100%);--chrome-btn:linear-gradient(180deg,#8ff0ff 0%,#4de3ff 55%,#8a5cff 100%);--ext:#1e2a6a;--weight:#e8fdff;--kcal:#b58cff;--c-prot:#4de3ff;--c-carb:#9a7bff;--c-fat:#ff5fd0;--good:#5df2b0;--danger:#ff6b8a;--focus:#8ff0ff;--note-bg:#121531;--note-ink:#d6dcff;--shade:#0c0f26;--logo-filter:sepia(1) saturate(4) hue-rotate(135deg) brightness(1.2);--logo-blend:screen;color-scheme:dark;--f-display:'Oxanium','Arial Narrow',system-ui,sans-serif;}
+[data-theme="rouge"]{--bg:#060000;--surface:#110808;--surface-2:#1c0e0e;--ink:#f6e9e7;--muted:#a08a87;--line:#331a1a;--accent:#ff4d3d;--on-accent:#1a0302;--chrome:linear-gradient(180deg,#ffe3df 0%,#ff5a4a 48%,#a31208 52%,#ff9a8e 100%);--chrome-btn:linear-gradient(180deg,#ff8a7c 0%,#ff4d3d 55%,#b01a0e 100%);--ext:#5a1410;--weight:#ffe3df;--kcal:#ff8a7c;--c-prot:#ffd0ca;--c-carb:#ff6a5a;--c-fat:#a8352b;--good:#8fd6a9;--danger:#ffb347;--focus:#ff8a7c;--note-bg:#1f0f0f;--note-ink:#f0d6d2;--shade:#1a0a0a;--logo-filter:sepia(1) saturate(4) hue-rotate(-42deg) brightness(1.05);--logo-blend:screen;color-scheme:dark;--f-display:'Oxanium','Arial Narrow',system-ui,sans-serif;}
+[data-theme="terminal"]{--bg:#000000;--surface:#040b06;--surface-2:#08150b;--ink:#d6ffe0;--muted:#6fa27c;--line:#12351c;--accent:#3dff7a;--on-accent:#001a08;--chrome:linear-gradient(180deg,#e0ffe9 0%,#3dff7a 48%,#14a047 52%,#8dffb4 100%);--chrome-btn:linear-gradient(180deg,#8dffb4 0%,#3dff7a 55%,#16a34a 100%);--ext:#0f4a22;--weight:#d6ffe0;--kcal:#7bd993;--c-prot:#b9ffcd;--c-carb:#3dff7a;--c-fat:#1f9d4c;--good:#3dff7a;--danger:#ff6b6b;--focus:#8dffb4;--note-bg:#07170c;--note-ink:#bff0cc;--shade:#06160b;--logo-filter:sepia(1) saturate(4) hue-rotate(78deg) brightness(1.1);--logo-blend:screen;color-scheme:dark;--f-display:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;}
+[data-theme="ocean"]{--bg:#02060c;--surface:#08111b;--surface-2:#0f1c2b;--ink:#e6f1fb;--muted:#86a0b8;--line:#1a2f45;--accent:#5aa9ff;--on-accent:#02101f;--chrome:linear-gradient(180deg,#e8f4ff 0%,#6fb4ff 48%,#2a64b8 52%,#a9d2ff 100%);--chrome-btn:linear-gradient(180deg,#a5d0ff 0%,#5aa9ff 55%,#2f6fc4 100%);--ext:#17406f;--weight:#e8f4ff;--kcal:#7fb8f5;--c-prot:#cfe6ff;--c-carb:#5aa9ff;--c-fat:#2e6db5;--good:#6fe0b0;--danger:#ff8a7a;--focus:#a5d0ff;--note-bg:#0c1826;--note-ink:#cfe0f0;--shade:#0a1520;--logo-filter:sepia(1) saturate(3.5) hue-rotate(172deg) brightness(1.1);--logo-blend:screen;color-scheme:dark;--f-display:'Oxanium','Arial Narrow',system-ui,sans-serif;}
+[data-theme="clair"]{--bg:#f3f4f7;--surface:#ffffff;--surface-2:#eceef2;--ink:#15161a;--muted:#6a6e78;--line:#d6d9e0;--accent:#26282e;--on-accent:#ffffff;--chrome:linear-gradient(180deg,#4a4d56 0%,#15161a 48%,#000000 52%,#3b3e46 100%);--chrome-btn:linear-gradient(180deg,#4a4d56 0%,#26282e 55%,#0f1013 100%);--ext:#b9bcc6;--weight:#15161a;--kcal:#7a7e88;--c-prot:#1a1b1f;--c-carb:#6b6f78;--c-fat:#a9adb6;--good:#1f8f4e;--danger:#d93a2f;--focus:#26282e;--note-bg:#e8eaee;--note-ink:#2a2c31;--shade:#d9dce3;--logo-filter:invert(1);--logo-blend:multiply;color-scheme:light;--f-display:'Oxanium','Arial Narrow',system-ui,sans-serif;}
+html{background:var(--bg)}
+h1.logo img{filter:var(--logo-filter,none); mix-blend-mode:var(--logo-blend,normal)}
+.card,.kpi,.insight{box-shadow:4px 4px 0 var(--shade,#15161a)}
+.gbtn{border:1px solid #dadce0}
+.gear{position:absolute; top:max(0px,env(safe-area-inset-top,0px)); right:0; z-index:5; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent}
+.gear:active{background:var(--surface-2); color:var(--ink)}
+.intro{position:relative}
+.sheet-bg{position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.6); display:flex; align-items:flex-end; justify-content:center}
+.sheet{width:100%; max-width:480px; max-height:90svh; overflow:auto; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-bottom:0; border-radius:18px 18px 0 0; padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px)); animation:sheetUp .22s ease-out}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet-h{display:flex; align-items:center; justify-content:space-between}
+.sheet-h h2{font-family:var(--f-display); font-size:26px; font-weight:700; letter-spacing:.03em; text-transform:uppercase}
+.xbtn{width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); font-size:18px; line-height:1; cursor:pointer}
+.set-sec{margin-top:20px}
+.set-sec h3{font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.set-note{font-size:13px; color:var(--muted); margin-bottom:10px}
+.theme-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.theme-card{position:relative; text-align:left; display:flex; flex-direction:column; gap:8px; padding:10px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--ink); font-family:var(--f-body); cursor:pointer; -webkit-tap-highlight-color:transparent}
+.theme-card[aria-pressed="true"]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.tc-prev{display:flex; flex-direction:column; gap:6px; padding:9px; border-radius:8px; background:var(--surface); border:1px solid var(--line)}
+.tc-btn{height:12px; width:62%; border-radius:4px; background:var(--chrome-btn); box-shadow:2px 2px 0 var(--ext)}
+.tc-l{height:5px; width:85%; border-radius:3px; background:var(--muted); opacity:.65}
+.tc-row{display:flex; gap:4px}
+.tc-row i{flex:1; height:8px; border-radius:2px}
+.tc-name{font-family:var(--f-display); font-weight:700; font-size:17px; letter-spacing:.03em; text-transform:uppercase; color:var(--ink)}
+.tc-desc{font-size:12px; color:var(--muted); margin-top:-5px}
+.tc-check{position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:700; display:none; align-items:center; justify-content:center}
+.theme-card[aria-pressed="true"] .tc-check{display:flex}
+.acc-row{display:flex; flex-direction:column; line-height:1.3; margin-bottom:10px}
+.acc-row b{font-size:16px}
+.acc-row small{font-size:12px; color:var(--muted)}
 </style>
 
 <div class="app">
+  <div class="sheet-bg" id="sheetBg" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+      <div class="sheet-h"><h2 id="sheetT">Réglages</h2><button type="button" class="xbtn" id="sheetX" aria-label="Fermer">✕</button></div>
+      <div class="set-sec">
+        <h3>Style de l'application</h3>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+      <div class="set-sec" id="accSec" hidden>
+        <h3>Compte</h3>
+        <div id="accOut" hidden>
+          <p class="set-note">Connecte-toi pour enregistrer tes données sur ton compte Google.</p>
+          <button type="button" class="gbtn" id="gBtn2"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuer avec Google</span></button>
+        </div>
+        <div id="accIn" hidden>
+          <div class="acc-row"><b id="accName"></b><small id="accMail"></small></div>
+          <button type="button" class="btn ghost" id="logoutBtn2">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <header class="top">
     <div class="brand"><p class="today" id="todayLabel"></p></div>
     <div class="chips">
@@ -368,6 +430,7 @@ h2{font-size:18px; letter-spacing:.07em}
 
   <!-- PAGE 1 : logo + menu -->
   <section class="intro" id="intro">
+  <button type="button" class="gear" id="gearBtn" aria-label="Réglages" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></svg></button>
   <div class="idslot" id="idSlot" hidden>
     <div class="welcome" id="welcome" hidden>
       <p class="tagline">L'application pour compter tes macros, <span>ggnng</span></p>
@@ -1191,13 +1254,15 @@ function wrapCol(col){
 }
 function renderAuth(){
   var b=$("authBtn");
-  if(!fb.ready){ b.hidden=true; return; }
+  if(!fb.ready){ b.hidden=true; $("accSec").hidden=true; return; }
   b.hidden=false;
   b.textContent=fb.user?"Déconnexion":"Connexion Google";
   b.title=fb.user?(fb.user.email||""):"Enregistrer mes données sur mon compte Google";
   $("idSlot").hidden=false;
   $("welcome").hidden=!!fb.user;
   $("me").hidden=!fb.user;
+  $("accSec").hidden=false; $("accOut").hidden=!!fb.user; $("accIn").hidden=!fb.user;
+  if(fb.user){ $("accName").textContent=fb.user.displayName||"Connecté"; $("accMail").textContent=fb.user.email||""; }
   if(fb.user){
     var nm=(fb.user.displayName||fb.user.email||"").trim(), first=nm.split(/[\s@]/)[0]||"Toi";
     $("meName").textContent=first;
@@ -1207,7 +1272,7 @@ function renderAuth(){
     else { img.hidden=true; ini.hidden=false; }
   }
 }
-function setAuthBusy(on){ $("authBtn").disabled=on; $("gBtn").disabled=on; }
+function setAuthBusy(on){ ["authBtn","gBtn","gBtn2","logoutBtn2"].forEach(function(i){ $(i).disabled=on; }); }
 $("meImg").addEventListener("error",function(){ this.hidden=true; $("meInit").hidden=false; });
 /* Au premier login sur cet appareil : envoie les données locales existantes vers le compte (sans écraser ce qui existe déjà en ligne) */
 async function migrateLocal(uid){
@@ -1258,6 +1323,68 @@ async function fbLogout(){
 }
 $("authBtn").addEventListener("click",function(){ if(fb.user) fbLogout(); else fbLogin(); });
 $("gBtn").addEventListener("click",function(){ if(!fb.user) fbLogin(); });
+$("gBtn2").addEventListener("click",function(){ if(!fb.user) fbLogin(); });
+$("logoutBtn2").addEventListener("click",function(){ if(fb.user) fbLogout(); });
+
+/* ---------- Réglages : packs graphiques ---------- */
+var THEMES=[
+  {id:"argent",n:"Argent",d:"Noir et métal"},
+  {id:"or",n:"Or",d:"Noir et doré"},
+  {id:"neon",n:"Néon",d:"Cyan et violet"},
+  {id:"rouge",n:"Rouge",d:"Noir et rouge vif"},
+  {id:"terminal",n:"Terminal",d:"Vert et police mono"},
+  {id:"ocean",n:"Océan",d:"Bleu profond"},
+  {id:"clair",n:"Clair",d:"Fond clair"}
+];
+var TKEY="lkn-theme";
+function curTheme(){
+  var t=document.documentElement.getAttribute("data-theme");
+  return THEMES.some(function(x){ return x.id===t; })?t:"argent";
+}
+function applyTheme(id){
+  document.documentElement.setAttribute("data-theme",id);
+  try{ localStorage.setItem(TKEY,id); }catch(e){}
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m){ var c=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); if(c) m.setAttribute("content",c); }
+}
+function renderThemes(){
+  var grid=$("themeGrid"), cur=curTheme();
+  grid.textContent="";
+  THEMES.forEach(function(t){
+    var b=mk("button","theme-card"); b.type="button";
+    b.setAttribute("data-theme",t.id);
+    b.setAttribute("aria-pressed",String(t.id===cur));
+    var pv=mk("span","tc-prev");
+    pv.appendChild(mk("span","tc-btn")); pv.appendChild(mk("span","tc-l"));
+    var row=mk("span","tc-row");
+    ["var(--c-prot)","var(--c-carb)","var(--c-fat)"].forEach(function(col){ var i=document.createElement("i"); i.style.background=col; row.appendChild(i); });
+    pv.appendChild(row);
+    b.appendChild(pv);
+    b.appendChild(mk("span","tc-name",t.n));
+    b.appendChild(mk("span","tc-desc",t.d));
+    b.appendChild(mk("span","tc-check","✓"));
+    b.addEventListener("click",function(){ applyTheme(t.id); renderThemes(); });
+    grid.appendChild(b);
+  });
+}
+var sheetFrom=null;
+function openSheet(){
+  sheetFrom=document.activeElement;
+  renderThemes();
+  $("sheetBg").hidden=false;
+  document.body.style.overflow="hidden";
+  $("sheetX").focus();
+}
+function closeSheet(){
+  $("sheetBg").hidden=true;
+  document.body.style.overflow="";
+  if(sheetFrom&&sheetFrom.focus) sheetFrom.focus();
+}
+$("gearBtn").addEventListener("click",openSheet);
+$("sheetX").addEventListener("click",closeSheet);
+$("sheetBg").addEventListener("click",function(ev){ if(ev.target===$("sheetBg")) closeSheet(); });
+document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&!$("sheetBg").hidden) closeSheet(); });
+applyTheme(curTheme());
 
 function startFirebase(){
   if(!fbConfigured()){ startLocal(); return; }
