@@ -2248,6 +2248,9 @@ function firstName(){
 function renderToday(){
   if(!$("todayCard")) return;
   var e=state.entries.get(state.today)||null, st=state.settings||{};
+  /* L'assiette du jour (si elle contient des aliments) alimente les anneaux en direct */
+  var pm=state.meals.get(state.today), pt=(pm&&pm.items.length)?totalsOf(pm.items):null;
+  if(pt) e={kcal:Math.round(pt.k), protein:Math.round(pt.p), carbs:Math.round(pt.c), fat:Math.round(pt.f)};
   var nm=firstName();
   $("tdHi").textContent=nm?"Salut "+nm:"Salut";
   $("tdDate").textContent=fmtFull.format(atDn(dn(state.today)));
@@ -2656,6 +2659,7 @@ function renderPlate(){
   $("comboSave").disabled=!items.length;
   renderBars(t,kc); updateCopy();
   $("plateClear").textContent=state.confirmClear?"Oui, vider":"Vider l’assiette";
+  renderToday();
 }
 function prevMeal(){
   var m=state.meals.get(fromDn(dn(state.mDate)-1));
