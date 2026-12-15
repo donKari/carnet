@@ -458,6 +458,80 @@ html.rv-on .rv.in{opacity:1; transform:none}
   .ring .rg-fg,.bnav,.bnav button,.bnav button svg{transition:none}
 }
 
+/* ===== Tableau de bord (accueil) ===== */
+.dash{display:flex; flex-direction:column; gap:12px; width:100%; max-width:480px; margin:0 auto}
+.dsh-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:0 2px}
+.dsh-head h2{font-family:var(--f-display); font-size:15px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.dcard{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; min-width:0; box-shadow:4px 4px 0 var(--shade,#15161a); animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.dgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.dgrid .dcard{padding:12px 14px; display:flex; flex-direction:column; gap:4px}
+.dl{font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
+.dv{font-family:var(--f-display); font-size:28px; font-weight:700; line-height:1.05; letter-spacing:.01em}
+.dv small{font-size:13px; font-weight:600; color:var(--muted); margin-left:4px; letter-spacing:0}
+.ds{font-size:12px; color:var(--muted); line-height:1.35}
+.up{color:var(--good)} .dn{color:var(--danger)}
+.dh{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px}
+.dh b{font-family:var(--f-display); font-size:14px; letter-spacing:.06em; text-transform:uppercase}
+.dh span{font-size:12px; color:var(--muted)}
+.dsvg{display:block; width:100%; height:auto; overflow:visible}
+.sp-line{fill:none; stroke:var(--weight); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.sp-area{fill:var(--weight); opacity:.08}
+.sp-tgt{stroke:var(--muted); stroke-width:1; stroke-dasharray:3 3; opacity:.7}
+.sp-dot{fill:var(--weight); stroke:var(--surface); stroke-width:2}
+.mb{fill:var(--kcal)} .mb.ok{fill:var(--good)} .mb.mute{fill:var(--line)} .mb.now{fill:var(--accent)}
+.wk{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.wd{display:flex; flex-direction:column; align-items:center; gap:5px; padding:6px 0 7px; border-radius:8px; border:1px solid transparent}
+.wd.today{border-color:var(--accent); background:var(--surface-2)}
+.wd .dw{font-size:11px; font-weight:600; letter-spacing:.05em; color:var(--muted); text-transform:uppercase}
+.wd.today .dw{color:var(--ink)}
+.wd .bar{position:relative; width:14px; height:54px; border-radius:7px; background:var(--line); overflow:hidden}
+.wd .bar i{position:absolute; left:0; right:0; bottom:0; background:var(--kcal); border-radius:7px; transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.wd .bar.ok i{background:var(--good)}
+.wd .bar.hi i{background:var(--t3)}
+.wd .sd{width:9px; height:9px; border-radius:50%; border:1.5px dashed var(--line); background:transparent}
+.wd .sd.has{border:0; background:var(--muted)}
+.wd .sd.rest{background:transparent; border:1.5px solid var(--muted)}
+.wd .wt{font-size:10.5px; color:var(--muted); height:13px}
+.wd.fut{opacity:.4}
+.prog{height:8px; border-radius:6px; background:var(--line); overflow:hidden; margin:6px 0 2px}
+.prog i{display:block; height:100%; border-radius:6px; background:var(--chrome-btn,var(--accent)); transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.dmac{display:flex; align-items:center; gap:16px}
+.dmac .donut{position:relative; width:108px; height:108px; flex:none}
+.dmac .donut svg{width:100%; height:100%; transform:rotate(-90deg)}
+.dmac .donut circle{fill:none; stroke-width:7}
+.dmac .donut .rc{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; text-align:center}
+.dmac .donut .rc b{font-family:var(--f-display); font-size:22px}
+.dmac .donut .rc small{font-size:10.5px; color:var(--muted); margin-top:2px}
+.dleg{flex:1; display:flex; flex-direction:column; gap:9px; min-width:0}
+.dleg div{display:flex; align-items:center; gap:8px; font-size:13px}
+.dleg i{width:10px; height:10px; border-radius:3px; flex:none}
+.dleg span{color:var(--muted); font-size:12px; margin-left:auto; white-space:nowrap}
+.heat{display:grid; grid-template-columns:auto repeat(5,1fr); gap:5px; align-items:center}
+.heat .hl{font-size:10px; color:var(--muted); padding-right:4px; text-transform:uppercase}
+.heat .hc{height:22px; border-radius:5px; background:var(--line)}
+.heat .hc.l1{background:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.heat .hc.l2{background:color-mix(in srgb,var(--accent) 62%,var(--line))}
+.heat .hc.l3{background:var(--accent)}
+.heat .hc.fut{background:transparent; border:1px dashed var(--line)}
+.heat .hc.today{outline:2px solid var(--ink); outline-offset:1px}
+.hfoot{display:flex; justify-content:space-between; gap:10px; margin-top:10px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+.hfoot b{color:var(--ink)}
+.dcoach{border-left:6px solid var(--accent)}
+.dcoach p{font-size:13.5px; line-height:1.5}
+.dstat{display:flex; gap:14px; flex-wrap:wrap}
+.dstat > div{flex:1; min-width:80px}
+@media (prefers-reduced-motion:reduce){ .dcard{animation:none!important} .wd .bar i,.prog i{transition:none} }
+
+
+/* Accueil : menu compact en 2x2, tableau de bord dessous */
+.dash{order:2}
+#intro .home{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 auto; width:100%; max-width:480px}
+#intro .home .home-q{grid-column:1/-1; padding:0 2px}
+#intro .home .menu-btn{min-height:64px; padding:8px 12px; gap:10px; box-shadow:4px 4px 0 var(--ext)}
+#intro .home .menu-btn .ms,#intro .home .menu-btn .arrow{display:none}
+#intro .home .menu-btn .mi{font-size:26px}
+#intro .home .menu-btn .mt{font-size:15px}
+
 /* ===== Écrans (navigation par onglets) ===== */
 body[data-view="home"] :is(#panelTrack,#panelSplit,#panelFood){display:none}
 body:not([data-view="home"]) #intro{display:none}
@@ -599,6 +673,15 @@ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood){animation:v
     <div class="td-macros"><div class="td-m"><div class="ring sm" id="rgWP" style="--rc:var(--c-prot)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rg-bg" cx="50" cy="50" r="44"/><circle class="rg-fg" id="rgP" cx="50" cy="50" r="44" pathLength="100"/></svg><div class="rc"><b id="tdVP">—</b></div></div><span class="nm">Protéines</span><span class="sb" id="tdSP">g</span></div><div class="td-m"><div class="ring sm" id="rgWC" style="--rc:var(--c-carb)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rg-bg" cx="50" cy="50" r="44"/><circle class="rg-fg" id="rgC" cx="50" cy="50" r="44" pathLength="100"/></svg><div class="rc"><b id="tdVC">—</b></div></div><span class="nm">Glucides</span><span class="sb" id="tdSC">g</span></div><div class="td-m"><div class="ring sm" id="rgWF" style="--rc:var(--c-fat)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rg-bg" cx="50" cy="50" r="44"/><circle class="rg-fg" id="rgF" cx="50" cy="50" r="44" pathLength="100"/></svg><div class="rc"><b id="tdVF">—</b></div></div><span class="nm">Lipides</span><span class="sb" id="tdSF">g</span></div></div>
     <button type="button" class="btn td-cta" id="tdCta" data-go="secMacros" hidden>Saisir ma journée</button>
     <p class="td-hint" id="tdHint" hidden>Définis tes objectifs dans « Tes Macros » pour voir tes anneaux se remplir.</p>
+  </section>
+  <section class="dash" id="dash" aria-label="Tableau de bord">
+    <div class="dsh-head"><h2>Tableau de bord</h2><span class="hint" id="dashTag"></span></div>
+    <div class="dcard" id="dWeek"></div>
+    <div class="dgrid" id="dTiles"></div>
+    <div class="dcard" id="dMacros"></div>
+    <div class="dcard" id="dHeat"></div>
+    <div class="dcard" id="dSess"></div>
+    <div class="dcard dcoach" id="dCoach" hidden></div>
   </section>
   <nav class="home" id="menu" aria-label="Menu">
     <p class="home-q">Que veux-tu faire ?</p>
@@ -1022,6 +1105,7 @@ function mk(tag,cls,text){ var e=document.createElement(tag); if(cls) e.classNam
 function byDate(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; }
 
 /* ---------- Séances : types et couleurs ---------- */
+var DOW=["L","M","M","J","V","S","D"];
 var DEFAULT_TYPES=["Push","Pull","Legs","Upper","Lower","Full body","Rest"];
 var DEFAULT_LOG=["Push","Pull","Legs","Upper","Lower","Rest"];
 var PRESETS=[
@@ -2298,7 +2382,7 @@ function renderSplit(){
 function refresh(){
   state.v=view(); state.s=computeStats(state.v);
   if(!state.splitDirty) state.splitDraft=(state.split||[]).slice();
-  renderHeader(); renderToday(); renderEntryMeta(); renderKpis(); renderInsight(); renderMacros();
+  renderHeader(); renderToday(); renderDash(); renderEntryMeta(); renderKpis(); renderInsight(); renderMacros();
   renderCharts(); renderWeekly(); renderHistory(); renderSplit(); renderPlate(); renderCombos(); renderFoodList();
   if(!state.formDirty) fillFormValues();
   if(!state.goalsDirty) fillGoals();
@@ -2363,6 +2447,204 @@ function renderToday(){
   /* aide / appel à l'action */
   $("tdCta").hidden=!!e;
   $("tdHint").hidden=!(st.targetKcal==null&&st.targetProtein==null&&st.targetCarbs==null&&st.targetFat==null);
+}
+
+/* ---------- Tableau de bord (accueil) ---------- */
+function pct(x){ return Math.round(x*100); }
+function dashCol(label){ var c=typeClass(label); return "var(--"+(c==="trest"?"rest":c)+")"; }
+function dTile(label,val,unit,extra,sub,subCls){
+  var c=mk("div","dcard"); c.appendChild(mk("div","dl",label));
+  var dv=mk("div","dv",val); if(unit) dv.appendChild(mk("small",null,unit)); c.appendChild(dv);
+  if(extra){ var x=mk("div"); x.innerHTML=extra; c.appendChild(x); }
+  c.appendChild(mk("div","ds"+(subCls?" "+subCls:""),sub||""));
+  return c;
+}
+function dHead(card,title,right){
+  var h=mk("div","dh"); h.appendChild(mk("b",null,title)); h.appendChild(mk("span",null,right||"")); card.appendChild(h);
+}
+function sparkSvg(pts,lo,hi,tgt,W,H){
+  if(pts.length<2) return '<svg class="dsvg" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"></svg>';
+  var d0=pts[0].d, d1=pts[pts.length-1].d, pad=3;
+  var X=function(d){ return pad+(d1===d0?0:(d-d0)/(d1-d0)*(W-2*pad)); };
+  var Y=function(y){ return pad+(hi-y)/(hi-lo)*(H-2*pad); };
+  var line=pts.map(function(p,i){ return (i?"L":"M")+X(p.d).toFixed(1)+" "+Y(p.a).toFixed(1); }).join(" ");
+  var s='<svg class="dsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe du poids sur 30 jours">';
+  if(tgt!=null&&tgt>=lo&&tgt<=hi) s+='<line class="sp-tgt" x1="0" x2="'+W+'" y1="'+Y(tgt).toFixed(1)+'" y2="'+Y(tgt).toFixed(1)+'"/>';
+  s+='<path class="sp-area" d="'+line+' L'+X(d1).toFixed(1)+" "+H+" L"+X(d0).toFixed(1)+" "+H+' Z"/><path class="sp-line" d="'+line+'"/>';
+  var lp=pts[pts.length-1];
+  return s+'<circle class="sp-dot" cx="'+X(lp.d).toFixed(1)+'" cy="'+Y(lp.a).toFixed(1)+'" r="4"/></svg>';
+}
+function dashWeek(emap,smap,st,tN){
+  var el=$("dWeek"); el.textContent="";
+  var mon=tN-((tN+3)%7), tk=st.targetKcal, ks=[], sess=0, i;
+  for(i=0;i<7;i++){
+    var e0=emap.get(fromDn(mon+i)), s0=smap.get(fromDn(mon+i));
+    if(e0&&e0.kcal!=null) ks.push(e0.kcal);
+    if(s0&&!isRest(s0.label)) sess++;
+  }
+  var ref=tk!=null?Math.max(tk*1.3,Math.max.apply(null,ks.concat([0]))):(Math.max.apply(null,ks.concat([1]))*1.1);
+  dHead(el,"Cette semaine",sess+" séance"+(sess>1?"s":"")+(ks.length?" · moy. "+nf0.format(mean(ks))+" kcal":""));
+  var wk=mk("div","wk"); wk.setAttribute("role","list");
+  var names=["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+  for(i=0;i<7;i++){
+    var n=mon+i, date=fromDn(n), e=emap.get(date), ss=smap.get(date), fut=n>tN;
+    var d=mk("div","wd"+(n===tN?" today":"")+(fut?" fut":"")); d.setAttribute("role","listitem");
+    d.setAttribute("aria-label",names[i]+" : "+(e&&e.kcal!=null?nf0.format(e.kcal)+" kcal":"pas de calories")+(ss?", "+ss.label:""));
+    d.appendChild(mk("span","dw",DOW[i]));
+    var bar=mk("div","bar"), fill=mk("i");
+    var k=e&&e.kcal!=null?e.kcal:0;
+    fill.style.height=Math.min(100,k/ref*100).toFixed(0)+"%";
+    if(tk!=null&&k){ if(Math.abs(k-tk)<=tk*0.1) bar.classList.add("ok"); else if(k>tk*1.1) bar.classList.add("hi"); }
+    bar.appendChild(fill); d.appendChild(bar);
+    var sd=mk("i","sd"+(ss?(isRest(ss.label)?" rest":" has"):""));
+    if(ss&&!isRest(ss.label)) sd.style.background=dashCol(ss.label);
+    if(ss) sd.title=ss.label;
+    d.appendChild(sd);
+    d.appendChild(mk("span","wt",e&&e.weight!=null?nf1.format(e.weight):""));
+    wk.appendChild(d);
+  }
+  el.appendChild(wk);
+}
+function dashTiles(v,s,st,emap,tN){
+  var box=$("dTiles"); box.textContent="";
+  var wAll=v.entries.filter(function(e){return e.weight!=null;});
+  /* Poids */
+  var pts=[], lo=1e9, hi=-1e9;
+  wAll.forEach(function(e,i){ var d=dn(e.date); if(d>=tN-29){ var a=movAvg(wAll,"weight",i); pts.push({d:d,a:a}); lo=Math.min(lo,a); hi=Math.max(hi,a); } });
+  var tw=st.targetWeight;
+  if(tw!=null&&pts.length&&tw>=lo-3&&tw<=hi+3){ lo=Math.min(lo,tw); hi=Math.max(hi,tw); }
+  if(hi-lo<0.8){ var c=(hi+lo)/2; lo=c-0.4; hi=c+0.4; }
+  var g=st.goal, ok=s.rate!=null&&(g==="gain"?s.rate>0:g==="lose"?s.rate<0:Math.abs(s.rate)<=(s.avg||80)*0.0025);
+  var sub=s.rate!=null?sgn(s.rate,nf2)+" kg / semaine":(s.last?"Dernière pesée : "+nf1.format(s.last.weight)+" kg":"Aucune pesée");
+  box.appendChild(dTile("Poids · moy. 7 j",s.avg!=null?nf1.format(s.avg):"—","kg",pts.length?sparkSvg(pts,lo,hi,tw,170,44):"",sub,s.rate!=null?(ok?"up":""):""));
+  /* Objectif de poids */
+  var ex="", val="—", sub2="Définis un poids cible dans Tes Macros.", unit2="";
+  if(tw!=null&&s.avg!=null&&wAll.length){
+    var f0=dn(wAll[0].date), start=mean(wAll.filter(function(e){return dn(e.date)<=f0+6;}).map(function(e){return e.weight;}));
+    var tot=tw-start, rem=tw-s.avg, frac=Math.abs(tot)<0.05?1:Math.max(0,Math.min(1,(s.avg-start)/tot));
+    if(Math.abs(rem)<0.3){ val="Atteint"; sub2="Tu es à "+nf1.format(tw)+" kg."; frac=1; }
+    else {
+      val=nf1.format(Math.abs(rem)); unit2="kg restants";
+      sub2=pct(frac)+" % · "+nf1.format(start)+" → "+nf1.format(tw)+" kg";
+      if(s.rate&&rem*s.rate>0){ var wk=rem/s.rate; if(wk<=104) sub2+=" · vers le "+fmtShort.format(atDn(tN+Math.round(wk*7))); }
+    }
+    ex='<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct(frac)+'"><i style="width:'+pct(frac)+'%"></i></div>';
+  }
+  box.appendChild(dTile("Objectif poids",val,unit2,ex,sub2));
+  /* Calories 7 jours */
+  var tk=st.targetKcal, days=[], mx=tk!=null?tk*1.3:0, i;
+  for(i=6;i>=0;i--){ var e=emap.get(fromDn(tN-i)); var k=e&&e.kcal!=null?e.kcal:null; days.push(k); if(k!=null) mx=Math.max(mx,k); }
+  var bars='<svg class="dsvg" viewBox="0 0 170 44" role="img" aria-label="Calories des 7 derniers jours">';
+  days.forEach(function(k,i){
+    var x=i*25, h=k!=null&&mx?Math.max(2,k/mx*40):2, cl=k==null?"mb mute":(i===6?"mb now":"mb");
+    if(k!=null&&tk!=null&&Math.abs(k-tk)<=tk*0.1) cl="mb ok";
+    bars+='<rect class="'+cl+'" x="'+x+'" y="'+(42-h).toFixed(1)+'" width="20" height="'+h.toFixed(1)+'" rx="3"/>';
+  });
+  if(tk!=null&&mx) bars+='<line class="sp-tgt" x1="0" x2="170" y1="'+(42-tk/mx*40).toFixed(1)+'" y2="'+(42-tk/mx*40).toFixed(1)+'"/>';
+  bars+='</svg>';
+  var ksub=s.k7n?(s.k7n+" j sur 7"):"Rien saisi cette semaine";
+  if(tk!=null&&s.k7!=null) ksub+=" · "+sgn(s.k7-tk,nf0)+" vs objectif";
+  box.appendChild(dTile("Calories · moy. 7 j",s.k7!=null?nf0.format(s.k7):"—","kcal",bars,ksub));
+  /* Maintenance et bilan */
+  var tsub=s.tdeeNote||"", tcls="";
+  if(s.tdee!=null&&s.k7!=null){
+    var bal=s.k7-s.tdee; tsub="Bilan moyen : "+sgn(bal,nf0)+" kcal/j (≈ "+sgn(bal*7/7700,nf2)+" kg/sem)";
+  } else if(s.tdee!=null) tsub="Calories moyennes moins l'écart de poids, sur 28 j";
+  box.appendChild(dTile("Maintenance estimée",s.tdee!=null?"≈ "+nf0.format(s.tdee):"—","kcal",
+    '<div style="height:8px"></div>',tsub,tcls));
+}
+function dashMacros(s,st){
+  var el=$("dMacros"); el.textContent="";
+  dHead(el,"Macros","moyenne 7 jours");
+  if(!s.mn||s.mp==null||s.mc==null||s.mf==null){ el.appendChild(mk("p","hint","Saisis tes macros (ou ton assiette) pour voir la répartition.")); return; }
+  var kc=4*s.mp+4*s.mc+9*s.mf; if(kc<=0){ el.appendChild(mk("p","hint","Pas encore de macros.")); return; }
+  var parts=[["Protéines",s.mp,4*s.mp/kc,"var(--c-prot)",st.targetProtein],["Glucides",s.mc,4*s.mc/kc,"var(--c-carb)",st.targetCarbs],["Lipides",s.mf,9*s.mf/kc,"var(--c-fat)",st.targetFat]];
+  var row=mk("div","dmac"), dn2=mk("div","donut"), cum=0;
+  var svg='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke="var(--line)"/>';
+  parts.forEach(function(p){
+    var len=Math.max(0,p[2]*100-1.2);
+    svg+='<circle cx="50" cy="50" r="40" pathLength="100" stroke="'+p[3]+'" stroke-dasharray="'+len.toFixed(2)+' '+(100-len).toFixed(2)+'" stroke-dashoffset="'+(-cum).toFixed(2)+'"/>';
+    cum+=p[2]*100;
+  });
+  dn2.innerHTML=svg+'</svg>';
+  var rc=mk("div","rc"); rc.appendChild(mk("b",null,nf0.format(kc))); rc.appendChild(mk("small",null,"kcal / jour")); dn2.appendChild(rc);
+  row.appendChild(dn2);
+  var leg=mk("div","dleg");
+  parts.forEach(function(p){
+    var r=mk("div"), sq=mk("i"); sq.style.background=p[3]; r.appendChild(sq);
+    r.appendChild(document.createTextNode(p[0]+" "+pct(p[2])+" %"));
+    r.appendChild(mk("span",null,nf0.format(p[1])+(p[4]!=null?" / "+nf0.format(p[4]):"")+" g"));
+    leg.appendChild(r);
+  });
+  if(state.s.avg) leg.appendChild(mk("p","hint","Protéines : "+nf1.format(s.mp/state.s.avg)+" g par kg de poids de corps."));
+  row.appendChild(leg); el.appendChild(row);
+}
+function dashHeat(emap,smap,tN,streak){
+  var el=$("dHeat"); el.textContent="";
+  var mon=tN-((tN+3)%7), start=mon-28, n30=0, i;
+  for(i=0;i<30;i++){ var e0=emap.get(fromDn(tN-i)); if(e0&&(e0.weight!=null||e0.kcal!=null||e0.protein!=null)) n30++; }
+  dHead(el,"Régularité","5 dernières semaines");
+  var grid=mk("div","heat"); grid.setAttribute("role","img");
+  grid.setAttribute("aria-label",n30+" jours renseignés sur les 30 derniers");
+  for(var r=0;r<7;r++){
+    grid.appendChild(mk("span","hl",DOW[r]));
+    for(var c=0;c<5;c++){
+      var n=start+c*7+r, date=fromDn(n), e=emap.get(date), ss=smap.get(date), cell=mk("div","hc");
+      if(n>tN) cell.classList.add("fut");
+      else {
+        var l=(e&&e.weight!=null?1:0)+(e&&(e.kcal!=null||e.protein!=null)?1:0)+(ss?1:0);
+        if(l) cell.classList.add("l"+l);
+        cell.title=lShort(date)+" : "+(e&&e.weight!=null?"poids ":"")+(e&&e.kcal!=null?"calories ":"")+(ss?ss.label:"");
+      }
+      if(n===tN) cell.classList.add("today");
+      grid.appendChild(cell);
+    }
+  }
+  el.appendChild(grid);
+  var f=mk("div","hfoot"), a=mk("span"), b=mk("span");
+  a.appendChild(mk("b",null,String(n30))); a.appendChild(document.createTextNode(" / 30 jours renseignés"));
+  b.appendChild(mk("b",null,String(streak))); b.appendChild(document.createTextNode(streak>1?" jours de suite":" jour de suite"));
+  f.appendChild(a); f.appendChild(b); el.appendChild(f);
+  el.appendChild(mk("p","hint","Chaque case s'éclaire avec le poids, les calories et la séance notés ce jour-là.")).style.marginTop="8px";
+}
+function dashSessions(smap,tN){
+  var el=$("dSess"); el.textContent="";
+  var mon=tN-((tN+3)%7), cnt=[], i, d;
+  for(i=7;i>=0;i--) cnt.push({m:mon-7*i,n:0});
+  var types=new Map(), n28=0;
+  smap.forEach(function(s){
+    var d2=dn(s.date); if(isRest(s.label)||d2>tN) return;
+    var k=Math.floor((d2-(mon-49))/7); if(k>=0&&k<8) cnt[k].n++;
+    if(d2>tN-28){ n28++; types.set(s.label,(types.get(s.label)||0)+1); }
+  });
+  dHead(el,"Séances par semaine",n28?"≈ "+nf1.format(n28/4)+" / sem sur 4 semaines":"");
+  var mx=Math.max(4,Math.max.apply(null,cnt.map(function(c){return c.n;})));
+  var svg='<svg class="dsvg" viewBox="0 0 300 84" role="img" aria-label="Séances des 8 dernières semaines">';
+  cnt.forEach(function(c,i){
+    var x=i*37.5+4, h=c.n?Math.max(4,c.n/mx*50):3, y=62-h;
+    svg+='<rect class="mb'+(i===7?" now":(c.n?"":" mute"))+'" x="'+x+'" y="'+y.toFixed(1)+'" width="28" height="'+h.toFixed(1)+'" rx="4"/>';
+    if(c.n) svg+='<text class="tick" x="'+(x+14)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle" style="fill:var(--ink);font-size:11px;font-weight:600">'+c.n+'</text>';
+    svg+='<text class="tick" x="'+(x+14)+'" y="78" text-anchor="middle" style="fill:var(--muted);font-size:9.5px">'+fmtShort.format(atDn(c.m))+'</text>';
+  });
+  el.appendChild(mk("div")).innerHTML=svg+'</svg>';
+  if(types.size){
+    var sum=mk("div","sumrow"); sum.style.marginTop="8px";
+    Array.from(types.entries()).sort(function(a,b){ return b[1]-a[1]; }).forEach(function(kv){
+      var c=mk("span","cchip "+typeClass(kv[0])); c.style.padding="4px 12px";
+      c.appendChild(mk("i","dotc")); c.appendChild(document.createTextNode(kv[0]+" "+kv[1])); sum.appendChild(c);
+    });
+    el.appendChild(sum);
+  }
+}
+function renderDash(){
+  if(!$("dash")||!state.v||!state.s) return;
+  var v=state.v, s=state.s, st=v.settings, sv=sessionsView(), smap=sv.map, tN=dn(state.today);
+  var emap=new Map(); v.entries.forEach(function(e){ emap.set(e.date,e); });
+  $("dashTag").textContent=(v.demo||sv.demo)?"Données d'exemple":"";
+  dashWeek(emap,smap,st,tN); dashTiles(v,s,st,emap,tN); dashMacros(s,st); dashHeat(emap,smap,tN,v.demo?0:s.streak); dashSessions(smap,tN);
+  var t=insightText(v,s), co=$("dCoach"); co.textContent="";
+  co.hidden=!t;
+  if(t){ co.appendChild(mk("div","dl","Analyse")); co.appendChild(mk("p",null,t)).style.marginTop="4px"; }
 }
 
 /* ---------- Barre de navigation du bas ---------- */
@@ -3272,7 +3554,7 @@ function loadFoods(){
 /* ---------- Démarrage ---------- */
 $("todayLabel").textContent=fmtFull.format(atDn(dn(state.today)));
 state.v=view(); state.s=computeStats(state.v);
-renderKpis(); renderInsight(); renderMacros(); renderCharts(); renderWeekly(); renderHistory(); renderHeader(); renderSplit();
+renderKpis(); renderInsight(); renderMacros(); renderCharts(); renderWeekly(); renderHistory(); renderHeader(); renderSplit(); renderDash();
 $("fDate").value=state.today; $("fDate").max=state.today; $("sDate").max=state.today;
 initFoodUI(); loadFoods();
 use("downloads").then(function(d){ state.dl=d; if(state.v) renderHistory(); });
