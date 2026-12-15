@@ -317,6 +317,13 @@ h2{font-size:18px; letter-spacing:.07em}
 .pi-g.pc input{width:52px; text-align:center}
 .combosave{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:stretch}
 .combosave .inp{flex:1 1 180px; min-width:0}
+.pbars{display:flex; flex-direction:column; gap:12px; margin-top:14px}
+.pb-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:13.5px}
+.pb-top b{font-weight:600}
+.pb-val{font-variant-numeric:tabular-nums; color:var(--muted)}
+.pb-sub{font-size:12.5px; color:var(--muted)}
+.pb-sub.over{color:var(--danger)}
+.pbars .track{margin:5px 0 3px}
 </style>
 
 <div class="app">
@@ -631,6 +638,35 @@ h2{font-size:18px; letter-spacing:.07em}
             <label for="foodGrp">Catégorie</label>
             <select class="sel" id="foodGrp"></select>
           </div>
+          <button class="btn ghost" type="button" id="customOpen">＋ Créer mon aliment</button>
+          <div class="pickbox" id="customBox" hidden>
+            <div class="pick-name" id="cTitle">Nouvel aliment</div>
+            <p class="hint">Valeurs pour 100 g, comme sur l’étiquette du produit.</p>
+            <div class="field">
+              <label for="cName">Nom</label>
+              <div class="inp plain"><input type="text" id="cName" maxlength="60" placeholder="Ex. Skyr nature (marque)" autocomplete="off"></div>
+            </div>
+            <div class="field">
+              <label for="cKcal">Calories</label>
+              <div class="inp num"><input type="text" id="cKcal" inputmode="decimal" autocomplete="off"><span class="unit">kcal</span></div>
+            </div>
+            <div class="trio">
+              <div class="field"><label for="cProt">Protéines</label><div class="inp num"><input type="text" id="cProt" inputmode="decimal" autocomplete="off"><span class="unit">g</span></div></div>
+              <div class="field"><label for="cCarb">Glucides</label><div class="inp num"><input type="text" id="cCarb" inputmode="decimal" autocomplete="off"><span class="unit">g</span></div></div>
+              <div class="field"><label for="cFat">Lipides</label><div class="inp num"><input type="text" id="cFat" inputmode="decimal" autocomplete="off"><span class="unit">g</span></div></div>
+            </div>
+            <p class="hint mhint" id="cHint" aria-live="polite"></p>
+            <div class="pair">
+              <div class="field"><label for="cUnit">Unité (facultatif)</label><div class="inp plain"><input type="text" id="cUnit" maxlength="20" placeholder="barre, pot…" autocomplete="off"></div></div>
+              <div class="field"><label for="cUnitG">Poids d’une unité</label><div class="inp num"><input type="text" id="cUnitG" inputmode="decimal" autocomplete="off"><span class="unit">g</span></div></div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="button" id="cSave">Enregistrer</button>
+              <button class="btn ghost" type="button" id="cCancel">Annuler</button>
+              <button class="btn ghost danger" type="button" id="cDelete" hidden>Supprimer</button>
+            </div>
+            <p class="msg" id="cMsg" role="status" aria-live="polite"></p>
+          </div>
           <div class="pickbox" id="foodPick" hidden>
             <div class="pick-name" id="pickName"></div>
             <div class="hint" id="pickBase"></div>
@@ -667,9 +703,11 @@ h2{font-size:18px; letter-spacing:.07em}
           <div style="--c:var(--c-carb)"><span class="l">Glucides</span><span class="v"><span id="pC">0</span> <i>g</i></span></div>
           <div style="--c:var(--c-fat)"><span class="l">Lipides</span><span class="v"><span id="pF">0</span> <i>g</i></span></div>
         </div>
+        <div class="pbars" id="pBars"></div>
         <ul class="list" id="plateList"></ul>
         <div class="actions" style="margin-top:14px">
           <button class="btn" type="button" id="plateToEntry" disabled>Reporter dans mes macros</button>
+          <button class="btn ghost" type="button" id="plateCopy" disabled>Copier la veille</button>
           <button class="btn ghost danger" type="button" id="plateClear" disabled>Vider l’assiette</button>
         </div>
         <div class="combosave">
@@ -758,7 +796,7 @@ function uniq(a){ var o=[]; a.forEach(function(x){ if(o.indexOf(x)<0) o.push(x);
 var KEY="carnet-muscu-v1", PKEY="carnet-muscu-periode";
 var tn0=localToday(), tp=tn0.split("-").map(Number);
 var state={
-  entries:new Map(), settings:null, sessions:new Map(), split:null, meals:new Map(), mDate:tn0, pick:-1, confirmClear:false, prefs:{fav:[],use:{}}, combos:[], pickU:"g", delCombo:null,
+  entries:new Map(), settings:null, sessions:new Map(), split:null, meals:new Map(), mDate:tn0, pick:-1, confirmClear:false, prefs:{fav:[],use:{}}, combos:[], pickU:"g", delCombo:null, customs:[], cust:null, delCust:false,
   today:tn0, period:30,
   ready:false, synced:false, formDirty:false, goalsDirty:false,
   saving:false, sSaving:false, confirmDel:false, showAll:false, dl:null, v:null, s:null,
@@ -901,6 +939,20 @@ var PIECES={};
   pc([5214,5215,5216,5210],[["verre","verres",125]]);
 })();
 
+/* Aliments perso : ajoutés à la suite de la table Ciqual */
+var BASE_LEN=FOODS.length, customIds=[];
+GROUPS.push("Mes aliments");
+function plural(s){ return /[sx]$/i.test(s)?s:s+"s"; }
+function applyCustoms(){
+  customIds.forEach(function(id){ delete PIECES[id]; });
+  FOODS.length=BASE_LEN; customIds=[];
+  state.customs.forEach(function(c){
+    FOODS.push([c.id,c.n,c.k,c.p,c.c,c.f,11]); customIds.push(c.id);
+    if(c.ul&&c.ug) PIECES[c.id]=[{l:c.ul,pl:plural(c.ul),g:c.ug}];
+  });
+  NORM=null; IDX=null;
+}
+
 (function(){ var raw=lsGet(PKEY), p=Number(raw); if(raw!==null&&[0,7,30,90].indexOf(p)>=0) state.period=p; })();
 
 /* ---------- Nettoyage des données ---------- */
@@ -990,6 +1042,21 @@ function cleanCombos(o){
   return out;
 }
 
+function cleanCustoms(o){
+  var arr=Array.isArray(o)?o:(o&&Array.isArray(o.list)?o.list:[]), out=[];
+  arr.slice(0,100).forEach(function(x){
+    if(!x) return;
+    var id=String(x.id==null?"":x.id).slice(0,12), n=String(x.n==null?"":x.n).replace(/\s+/g," ").trim().slice(0,60);
+    var k=Number(x.k), p=Number(x.p), c=Number(x.c), f=Number(x.f);
+    if(!id||!n||![k,p,c,f].every(isFinite)||k<0||k>1000||p<0||p>100||c<0||c>100||f<0||f>100) return;
+    var r={id:id,n:n,k:k,p:p,c:c,f:f};
+    var ul=String(x.ul==null?"":x.ul).trim().slice(0,20), ug=Number(x.ug);
+    if(ul&&isFinite(ug)&&ug>0&&ug<=3000){ r.ul=ul; r.ug=ug; }
+    out.push(r);
+  });
+  return out;
+}
+
 /* ---------- Stockage ---------- */
 function use(name){
   try{
@@ -1002,7 +1069,7 @@ function persistLocal(){
   state.entries.forEach(function(e,k){ entries[k]=e; });
   state.sessions.forEach(function(e,k){ sessions[k]=e; });
   state.meals.forEach(function(e,k){ meals[k]=e; });
-  return lsSet(KEY, JSON.stringify({entries:entries, settings:state.settings, sessions:sessions, split:state.split, meals:meals, prefs:state.prefs, combos:state.combos}));
+  return lsSet(KEY, JSON.stringify({entries:entries, settings:state.settings, sessions:sessions, split:state.split, meals:meals, prefs:state.prefs, combos:state.combos, customs:state.customs}));
 }
 function startLocal(){
   store.mode="local";
@@ -1015,9 +1082,10 @@ function startLocal(){
       Object.keys(o.meals||{}).forEach(function(k){ var m=cleanMeal(k,o.meals[k]); if(m) state.meals.set(k,m); });
       state.settings=cleanSettings(o.settings);
       state.split=Array.isArray(o.split)?cleanSplit({labels:o.split}):null;
-      state.prefs=cleanPrefs(o.prefs); state.combos=cleanCombos(o.combos);
+      state.prefs=cleanPrefs(o.prefs); state.combos=cleanCombos(o.combos); state.customs=cleanCustoms(o.customs);
     }
   }catch(e){}
+  applyCustoms();
   onReady();
 }
 function startCloud(db,uid){
@@ -1026,19 +1094,20 @@ function startCloud(db,uid){
   var first=true;
   var slow=setTimeout(function(){ if(!state.synced) setChip("Synchronisation lente…","warn"); },10000);
   store.col.onSnapshot(function(snap){
-    var m=new Map(), sess=new Map(), meals=new Map(), settings=null, split=null, prefs=null, combos=null;
+    var m=new Map(), sess=new Map(), meals=new Map(), settings=null, split=null, prefs=null, combos=null, customs=null;
     snap.docs.forEach(function(d){
       var data=d.data();
       if(d.id==="settings"){ settings=cleanSettings(data); }
       else if(d.id==="split"){ split=cleanSplit(data); }
       else if(d.id==="prefs"){ prefs=cleanPrefs(data); }
       else if(d.id==="combos"){ combos=cleanCombos(data); }
+      else if(d.id==="customs"){ customs=cleanCustoms(data); }
       else if(/^s-\d{4}-\d{2}-\d{2}$/.test(d.id)){ var se=cleanSession(d.id.slice(2),data); if(se) sess.set(se.date,se); }
       else if(/^f-\d{4}-\d{2}-\d{2}$/.test(d.id)){ var me=cleanMeal(d.id.slice(2),data); if(me) meals.set(me.date,me); }
       else { var e=cleanEntry(d.id,data); if(e) m.set(d.id,e); }
     });
     state.entries=m; state.sessions=sess; state.meals=meals; state.settings=settings; state.split=split;
-    state.prefs=prefs||{fav:[],use:{}}; state.combos=combos||[];
+    state.prefs=prefs||{fav:[],use:{}}; state.combos=combos||[]; state.customs=customs||[]; applyCustoms();
     if(!snap.metadata.fromCache){ state.synced=true; clearTimeout(slow); }
     if(first){ first=false; onReady(); } else { refresh(); }
   }, function(){
@@ -1133,6 +1202,15 @@ async function saveCombos(list){
     if(store.mode==="cloud") await store.col.doc("combos").set({list:list, updatedAt:Date.now()});
     else if(!persistLocal()) throw new Error("local");
   }catch(err){ state.combos=prev; throw err; }
+}
+
+async function saveCustoms(list){
+  var prev=state.customs;
+  state.customs=list; applyCustoms();
+  try{
+    if(store.mode==="cloud") await store.col.doc("customs").set({list:list, updatedAt:Date.now()});
+    else if(!persistLocal()) throw new Error("local");
+  }catch(err){ state.customs=prev; applyCustoms(); throw err; }
 }
 
 async function saveMeal(date,items){
@@ -1997,11 +2075,12 @@ function foodRow(i){
   st.type="button"; st.dataset.star=String(f[0]); st.setAttribute("aria-pressed",String(on));
   st.setAttribute("aria-label",(on?"Retirer des favoris : ":"Ajouter aux favoris : ")+f[1]);
   li.appendChild(b); li.appendChild(st);
+  if(typeof f[0]==="string"){ var ed=mk("button","fstar","✎"); ed.type="button"; ed.dataset.edit=f[0]; ed.setAttribute("aria-label","Modifier "+f[1]); li.appendChild(ed); }
   return li;
 }
 function renderFoodList(){
   var pickOn=state.pick>=0, ul=$("foodList"), more=$("foodMore");
-  $("foodPick").hidden=!pickOn; ul.hidden=pickOn; more.hidden=pickOn; $("comboBox").hidden=pickOn;
+  var cOn=state.cust!=null; $("customBox").hidden=!cOn; $("customOpen").hidden=cOn||pickOn; $("foodPick").hidden=!pickOn; ul.hidden=pickOn||cOn; more.hidden=pickOn||cOn; $("comboBox").hidden=pickOn||cOn; if(cOn) pickOn=true;
   if(pickOn) return;
   ul.textContent="";
   var q=norm($("foodQ").value), grp=Number($("foodGrp").value);
@@ -2019,7 +2098,9 @@ function renderFoodList(){
     var often=ks.filter(function(id){ return !seen[id]&&P.use[id].c>=2; }).sort(function(a,b){ return P.use[b].c-P.use[a].c||P.use[b].t-P.use[a].t; }).slice(0,8);
     often.forEach(function(id){ seen[id]=1; });
     var rec=ks.filter(function(id){ return !seen[id]; }).sort(function(a,b){ return P.use[b].t-P.use[a].t; }).slice(0,8);
-    sect("★ Favoris",favs); sect("Souvent mangés",often); sect("Récents",rec);
+    rec.forEach(function(id){ seen[id]=1; });
+    var mine=state.customs.map(function(c){ return c.id; }).filter(function(id){ return !seen[id]; }).slice(0,15);
+    sect("★ Favoris",favs); sect("Souvent mangés",often); sect("Récents",rec); sect("Mes aliments",mine);
     more.textContent=n?"Ou tape le nom d’un aliment, ou choisis une catégorie.":"Tape le nom d’un aliment (poulet, riz, banane…) ou choisis une catégorie. Appuie sur ☆ pour mettre un aliment en favori ; tes aliments fréquents remonteront ici.";
     return;
   }
@@ -2055,7 +2136,7 @@ function updatePickPrev(){
 }
 function openPick(i){
   var f=FOODS[i]; if(!f) return;
-  state.pick=i; msg("foodMsg","");
+  state.pick=i; state.cust=null; msg("foodMsg","");
   $("pickName").textContent=f[1];
   $("pickBase").textContent="Pour 100 g : "+nf0.format(f[2])+" kcal · "+macroLine(f[3],f[4],f[5]);
   var pcs=PIECES[f[0]], sel=$("pickU"), use=state.prefs.use[String(f[0])], v="g", qty=null;
@@ -2078,11 +2159,7 @@ function renderPlate(){
   var kc=Math.round(t.k);
   $("pK").textContent=nf0.format(kc); $("pP").textContent=nfM.format(t.p); $("pC").textContent=nfM.format(t.c); $("pF").textContent=nfM.format(t.f);
   var sub="";
-  if(!items.length) sub="Ajoute des aliments pour voir tes totaux.";
-  else if(st&&st.targetKcal!=null){
-    var diff=st.targetKcal-kc;
-    sub=diff>=0?"Il te reste "+nf0.format(diff)+" kcal sur ton objectif de "+nf0.format(st.targetKcal)+".":"Tu dépasses ton objectif de "+nf0.format(-diff)+" kcal ("+nf0.format(st.targetKcal)+").";
-  }
+  if(!items.length) sub=prevMeal()?"Ajoute des aliments ou reprends ceux de la veille avec « Copier la veille ».":"Ajoute des aliments pour voir tes totaux.";
   $("pSub").textContent=sub;
   ul.textContent="";
   items.forEach(function(x,i){
@@ -2113,7 +2190,43 @@ function renderPlate(){
   $("plateToEntry").disabled=!items.length;
   $("plateClear").disabled=!items.length;
   $("comboSave").disabled=!items.length;
+  renderBars(t,kc); updateCopy();
   $("plateClear").textContent=state.confirmClear?"Oui, vider":"Vider l’assiette";
+}
+function prevMeal(){
+  var m=state.meals.get(fromDn(dn(state.mDate)-1));
+  return (m&&m.items.length)?m:null;
+}
+function updateCopy(){
+  var pm=prevMeal(), b=$("plateCopy");
+  b.disabled=!pm;
+  b.textContent=pm?"Copier la veille ("+nf0.format(Math.round(totalsOf(pm.items).k))+" kcal)":"Copier la veille";
+}
+function renderBars(t,kc){
+  var box=$("pBars"), st=state.settings; box.textContent="";
+  var rows=[
+    ["Calories",kc,st&&st.targetKcal,"kcal","var(--accent)"],
+    ["Protéines",t.p,st&&st.targetProtein,"g","var(--c-prot)"],
+    ["Glucides",t.c,st&&st.targetCarbs,"g","var(--c-carb)"],
+    ["Lipides",t.f,st&&st.targetFat,"g","var(--c-fat)"]
+  ];
+  var any=false;
+  rows.forEach(function(r){
+    if(r[2]==null) return;
+    any=true;
+    var tgt=r[2], val=r[1], left=tgt-val, over=left<0;
+    var row=mk("div","pb-row"), top=mk("div","pb-top"), tr=mk("div","track"), fill=mk("i");
+    top.appendChild(mk("b",null,r[0]));
+    top.appendChild(mk("span","pb-val",(r[3]==="kcal"?nf0.format(Math.round(val)):nfM.format(val))+" / "+nf0.format(tgt)+" "+r[3]));
+    fill.style.width=Math.min(100,tgt>0?val/tgt*100:0).toFixed(1)+"%";
+    fill.style.background=over?"var(--danger)":r[4];
+    tr.appendChild(fill);
+    row.appendChild(top); row.appendChild(tr);
+    var amt=Math.abs(left), txt=r[3]==="kcal"?nf0.format(Math.round(amt)):nf0.format(Math.round(amt));
+    row.appendChild(mk("div","pb-sub"+(over?" over":""),over?"+"+txt+" "+r[3]+" au-dessus de l’objectif":"Reste "+txt+" "+r[3]));
+    box.appendChild(row);
+  });
+  if(!any) box.appendChild(mk("p","hint","Définis tes objectifs dans « Tes Macros » pour suivre ta progression ici."));
 }
 function renderCombos(){
   var ul=$("comboList"), list=state.combos;
@@ -2199,6 +2312,7 @@ $("foodQ").addEventListener("input",function(){ state.pick=-1; msg("foodMsg","")
 $("foodGrp").addEventListener("change",function(){ state.pick=-1; msg("foodMsg",""); renderFoodList(); });
 $("foodList").addEventListener("click",function(ev){
   var s=ev.target.closest("button[data-star]"); if(s){ toggleFav(s.dataset.star); return; }
+  var e=ev.target.closest("button[data-edit]"); if(e){ openCustom(e.dataset.edit); return; }
   var b=ev.target.closest("button[data-i]"); if(b) openPick(Number(b.dataset.i));
 });
 $("pickQuick").addEventListener("click",function(ev){
@@ -2302,6 +2416,88 @@ $("plateToEntry").addEventListener("click",function(){
   updateMacroHint(); renderEntryMeta();
   msg("plateMsg","Reporté dans « Tes Macros ».","ok");
   goTo("secMacros");
+});
+
+/* Copier la veille */
+$("plateCopy").addEventListener("click",async function(){
+  var pm=prevMeal(); if(!pm) return msg("plateMsg","Rien dans l’assiette de la veille.","bad");
+  var items=cloneItems().concat(pm.items.map(cloneItem));
+  if(items.length>60) return msg("plateMsg","L’assiette est pleine (60 aliments au maximum).","bad");
+  state.confirmClear=false;
+  var ok=await commitMeal(items,"");
+  if(ok){
+    pm.items.forEach(function(x){ recordUse(x.id); }); savePrefs();
+    msg("plateMsg","Assiette de la veille ajoutée ("+nf0.format(Math.round(totalsOf(pm.items).k))+" kcal).","ok");
+    renderFoodList();
+  }
+});
+
+/* Aliments perso */
+function updateCHint(){
+  var p=readG("cProt"), c=readG("cCarb"), f=readG("cFat"), k=readG("cKcal"), h=$("cHint");
+  if(p==null&&c==null&&f==null){ h.textContent=""; return; }
+  var km=Math.round(4*(p||0)+4*(c||0)+9*(f||0));
+  if(k==null) h.textContent="≈ "+nf0.format(km)+" kcal d’après les macros, utilisées comme calories.";
+  else if(Math.abs(k-km)>Math.max(15,km*0.15)) h.textContent="Tes macros font ≈ "+nf0.format(km)+" kcal : vérifie l’étiquette.";
+  else h.textContent="Cohérent avec tes macros (≈ "+nf0.format(km)+" kcal).";
+}
+function openCustom(id){
+  var c=id?state.customs.filter(function(x){ return x.id===id; })[0]:null;
+  if(id&&!c) return;
+  state.pick=-1; state.cust=c?c.id:""; state.delCust=false; msg("cMsg","");
+  $("cTitle").textContent=c?"Modifier l’aliment":"Nouvel aliment";
+  $("cName").value=c?c.n:($("foodQ").value||"").trim().slice(0,60);
+  $("cKcal").value=c?String(c.k):""; $("cProt").value=c?String(c.p):""; $("cCarb").value=c?String(c.c):""; $("cFat").value=c?String(c.f):"";
+  $("cUnit").value=c&&c.ul?c.ul:""; $("cUnitG").value=c&&c.ug?String(c.ug):"";
+  $("cDelete").hidden=!c; $("cDelete").textContent="Supprimer";
+  updateCHint(); renderFoodList();
+  $("cName").focus();
+  try{ $("customBox").scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+}
+function closeCustom(){ state.cust=null; state.delCust=false; renderFoodList(); }
+async function saveCustom(){
+  var name=$("cName").value.replace(/\s+/g," ").trim().slice(0,60);
+  if(!name) return msg("cMsg","Donne un nom à l’aliment.","bad");
+  var p=readG("cProt"), c=readG("cCarb"), f=readG("cFat"), k=readG("cKcal");
+  if(k==null&&p==null&&c==null&&f==null) return msg("cMsg","Indique au moins les calories ou les macros.","bad");
+  p=p==null?0:p; c=c==null?0:c; f=f==null?0:f;
+  if(k==null) k=Math.round(4*p+4*c+9*f);
+  if(k<0||k>1000) return msg("cMsg","Les calories pour 100 g doivent être comprises entre 0 et 1 000.","bad");
+  if([p,c,f].some(function(x){ return x<0||x>100; })) return msg("cMsg","Les macros pour 100 g doivent être comprises entre 0 et 100 g.","bad");
+  if(p+c+f>100.5) return msg("cMsg","Protéines + glucides + lipides dépassent 100 g pour 100 g de produit.","bad");
+  var ul=$("cUnit").value.trim().slice(0,20), ug=readG("cUnitG");
+  if(ul&&!(ug!=null&&ug>0&&ug<=3000)) return msg("cMsg","Indique le poids d’une unité (1 à 3 000 g).","bad");
+  if(!ul&&ug!=null) return msg("cMsg","Donne un nom à l’unité (ex. barre, pot).","bad");
+  if(store.mode==="pending") return msg("cMsg","Connexion en cours, réessaie dans un instant.","bad");
+  var r1=function(x){ return Math.round(x*10)/10; };
+  var isNew=state.cust==="", id=isNew?"u"+Date.now().toString(36):state.cust;
+  var rec={id:id,n:name,k:r1(k),p:r1(p),c:r1(c),f:r1(f)};
+  if(ul){ rec.ul=ul; rec.ug=r1(ug); }
+  var list=state.customs.slice();
+  if(isNew){ if(list.length>=100) return msg("cMsg","100 aliments perso au maximum.","bad"); list.push(rec); }
+  else list=list.map(function(x){ return x.id===id?rec:x; });
+  try{
+    await saveCustoms(list);
+  }catch(err){ return msg("cMsg","Impossible d’enregistrer. Réessaie dans un instant.","bad"); }
+  state.cust=null; state.delCust=false;
+  if(isNew){ openPick(idxOf(id)); msg("foodMsg","Aliment créé : choisis la quantité à ajouter.","ok"); }
+  else { renderFoodList(); msg("foodMsg","Aliment modifié.","ok"); }
+}
+$("customOpen").addEventListener("click",function(){ openCustom(null); });
+$("cCancel").addEventListener("click",closeCustom);
+$("cSave").addEventListener("click",saveCustom);
+["cProt","cCarb","cFat","cKcal"].forEach(function(id){ $(id).addEventListener("input",function(){ msg("cMsg",""); updateCHint(); }); });
+$("cDelete").addEventListener("click",async function(){
+  if(!state.delCust){
+    state.delCust=true; $("cDelete").textContent="Oui, supprimer";
+    setTimeout(function(){ if(state.delCust){ state.delCust=false; $("cDelete").textContent="Supprimer"; } },4000);
+    return;
+  }
+  var id=state.cust;
+  try{ await saveCustoms(state.customs.filter(function(x){ return x.id!==id; })); }
+  catch(err){ return msg("cMsg","Impossible de supprimer. Réessaie dans un instant.","bad"); }
+  var P=state.prefs; delete P.use[id]; var ix=P.fav.indexOf(id); if(ix>=0) P.fav.splice(ix,1); savePrefs();
+  state.cust=null; state.delCust=false; renderFoodList(); msg("foodMsg","Aliment supprimé (les assiettes déjà enregistrées ne changent pas).","ok");
 });
 
 /* ---------- Divers ---------- */
