@@ -1,21 +1,17 @@
-/* Service worker LKN Makro : permet l'ouverture hors ligne.
-   Changer CACHE (ex. "lkn-v2") force le rafraîchissement des fichiers en cache. */
-var CACHE = "lkn-v2";
-var LOCAL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
-var CDN = [
-  "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"
+/* Service worker LKN Makro : ouverture hors ligne + affichage instantané.
+   Stratégie « stale-while-revalidate » : on répond tout de suite avec la copie en cache,
+   et on la met à jour en arrière-plan pour la prochaine ouverture.
+   Changer CACHE (ex. "lkn-v4") force le renouvellement complet. */
+var CACHE = "lkn-v3";
+var LOCAL = [
+  "./", "./index.html", "./app.css", "./themes.css", "./fonts.css", "./app.js", "./fb.js",
+  "./manifest.webmanifest", "./logo.png", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
+  "./fonts/oxanium-latin-wght-normal.woff2", "./fonts/inter-latin-wght-normal.woff2"
 ];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return Promise.all(
-      LOCAL.map(function (u) { return c.add(u).catch(function () {}); })
-        .concat(CDN.map(function (u) {
-          return fetch(u, { mode: "no-cors" }).then(function (r) { return c.put(u, r); }).catch(function () {});
-        }))
-    );
+    return Promise.all(LOCAL.map(function (u) { return c.add(u).catch(function () {}); }));
   }).then(function () { return self.skipWaiting(); }));
 });
 
@@ -27,37 +23,32 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+function swr(req, fallbackKey) {
+  return caches.open(CACHE).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res && (res.ok || res.type === "opaque")) c.put(req, res.clone());
+        return res;
+      }).catch(function () { return hit || (fallbackKey ? c.match(fallbackKey) : undefined); });
+      return hit || net;
+    });
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
 
-  /* Pages et fichiers du site : réseau d'abord (mises à jour immédiates), cache si hors ligne */
+  /* Fichiers du site : copie en cache d'abord, rafraîchie en arrière-plan */
   if (url.origin === self.location.origin) {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-        return res;
-      }).catch(function () {
-        return caches.match(req, { ignoreSearch: true }).then(function (m) {
-          return m || (req.mode === "navigate" ? caches.match("./") : undefined);
-        });
-      })
-    );
+    e.respondWith(swr(req, req.mode === "navigate" ? "./index.html" : null));
     return;
   }
 
-  /* Scripts Firebase et polices : cache d'abord, mis à jour en arrière-plan */
-  if (url.hostname === "www.gstatic.com" || url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(
-      caches.match(req).then(function (hit) {
-        var net = fetch(req).then(function (res) {
-          if (res && (res.ok || res.type === "opaque")) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-          return res;
-        }).catch(function () { return hit; });
-        return hit || net;
-      })
-    );
+  /* Firebase (modules ES, requêtes CORS) : même stratégie, mis en cache à la première connexion */
+  if (url.hostname === "www.gstatic.com") {
+    e.respondWith(swr(req));
   }
   /* Tout le reste (connexion Google, Firestore…) passe directement par le réseau */
 });

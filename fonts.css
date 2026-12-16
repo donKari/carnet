@@ -1,0 +1,8 @@
+/* Polices hébergées en local (woff2, sous-ensemble latin). Elles ne se téléchargent que si le thème actif les utilise. */
+@font-face{font-family:'Oxanium Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/oxanium-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'JetBrains Mono Variable';font-style:normal;font-display:swap;font-weight:100 800;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Caveat Variable';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/caveat-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
