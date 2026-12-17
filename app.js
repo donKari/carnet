@@ -1651,6 +1651,7 @@ function foodRow(i){
 }
 function renderFoodList(){
   var pickOn=state.pick>=0, ul=$("foodList"), more=$("foodMore");
+  ul.closest(".form").classList.toggle("searching",!!$("foodQ").value.trim()||Number($("foodGrp").value)>=0);
   var cOn=state.cust!=null; $("customBox").hidden=!cOn; $("addRow").hidden=cOn||pickOn; $("foodPick").hidden=!pickOn; ul.hidden=pickOn||cOn; more.hidden=pickOn||cOn; $("comboBox").hidden=pickOn||cOn; if(cOn) pickOn=true;
   if(pickOn) return;
   ul.textContent="";
@@ -1662,21 +1663,20 @@ function renderFoodList(){
       if(!rows.length) return;
       var h=mk("li","fhead");
       if(fold){
-        var tb=mk("button","fold",title+" ("+rows.length+") "+(state.favHide?"▸":"▾")); tb.type="button"; tb.dataset.fold="1"; tb.setAttribute("aria-expanded",String(!state.favHide));
+        var hid=state[fold+"Hide"];
+        var tb=mk("button","fold",title+" ("+rows.length+") "+(hid?"▸":"▾")); tb.type="button"; tb.dataset.fold=fold; tb.setAttribute("aria-expanded",String(!hid));
         h.appendChild(tb); ul.appendChild(h);
-        if(state.favHide){ n+=rows.length; return; }
+        if(hid){ n+=rows.length; return; }
       } else { h.textContent=title; ul.appendChild(h); }
       rows.forEach(function(i){ ul.appendChild(foodRow(i)); n++; });
     };
     var favs=P.fav.slice().sort(function(a,b){ return ((P.use[b]||{c:0}).c)-((P.use[a]||{c:0}).c); });
     favs.forEach(function(id){ seen[id]=1; });
     var ks=Object.keys(P.use);
-    var often=ks.filter(function(id){ return !seen[id]&&P.use[id].c>=2; }).sort(function(a,b){ return P.use[b].c-P.use[a].c||P.use[b].t-P.use[a].t; }).slice(0,8);
-    often.forEach(function(id){ seen[id]=1; });
     var rec=ks.filter(function(id){ return !seen[id]; }).sort(function(a,b){ return P.use[b].t-P.use[a].t; }).slice(0,8);
     rec.forEach(function(id){ seen[id]=1; });
     var mine=state.customs.map(function(c){ return c.id; }).filter(function(id){ return !seen[id]; }).slice(0,15);
-    sect("★ Favoris",favs,true); sect("Souvent mangés",often); sect("Récents",rec); sect("Mes aliments",mine);
+    sect("★ Favoris",favs,"fav"); sect("Récents",rec,"rec"); sect("Mes aliments",mine);
     more.textContent=n?"":"Tape le nom d’un aliment pour commencer. Appuie sur ☆ pour le mettre en favori.";
     return;
   }
@@ -1891,7 +1891,7 @@ var foodQT=0;
 $("foodQ").addEventListener("input",function(){ state.pick=-1; msg("foodMsg",""); clearTimeout(foodQT); foodQT=setTimeout(renderFoodList,120); });
 $("foodGrp").addEventListener("change",function(){ state.pick=-1; msg("foodMsg",""); renderFoodList(); });
 $("foodList").addEventListener("click",function(ev){
-  var fd=ev.target.closest("button[data-fold]"); if(fd){ state.favHide=!state.favHide; lsSet("lkn-favhide",state.favHide?"1":"0"); renderFoodList(); return; }
+  var fd=ev.target.closest("button[data-fold]"); if(fd){ var fk=fd.dataset.fold==="rec"?"rec":"fav"; state[fk+"Hide"]=!state[fk+"Hide"]; lsSet("lkn-"+fk+"hide",state[fk+"Hide"]?"1":"0"); renderFoodList(); return; }
   var s=ev.target.closest("button[data-star]"); if(s){ toggleFav(s.dataset.star); return; }
   var e=ev.target.closest("button[data-edit]"); if(e){ openCustom(e.dataset.edit); return; }
   var b=ev.target.closest("button[data-i]"); if(b) openPick(Number(b.dataset.i));
@@ -2249,7 +2249,7 @@ document.addEventListener("visibilitychange",function(){
 
 /* ---------- Retour visuel, états vides, résumé de l'assiette ---------- */
 var toastT=null, lastKc=null;
-state.favHide=lsGet("lkn-favhide")==="1";
+state.favHide=lsGet("lkn-favhide")==="1"; state.recHide=lsGet("lkn-rechide")==="1";
 function feedback(text,cls){
   try{ if(navigator.vibrate) navigator.vibrate(cls==="bad"?[30,40,30]:12); }catch(e){}
   var t=$("toast"); if(!t) return;

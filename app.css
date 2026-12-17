@@ -302,16 +302,16 @@ h2{font-size:18px; letter-spacing:.07em}
 .m3 .l{font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
 .m3 .v{font-family:var(--f-display); font-weight:700; font-size:22px; line-height:1.1; font-variant-numeric:tabular-nums}
 .m3 .v i{font-style:normal; font-size:13px; font-weight:500; color:var(--muted)}
-.plate .list{margin-top:12px}
-.pitem{padding:12px 0; border-top:1px solid var(--line)}
+.plate .list{margin-top:8px}
+.pitem{padding:7px 0; border-top:1px solid var(--line)}
 .pitem:first-child{border-top:0}
 .pi-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
-.pi-name{font-weight:600; line-height:1.3; overflow-wrap:anywhere}
-.pi-del{flex:none; width:36px; height:36px; margin:-6px -6px 0 0; border:0; background:transparent; color:var(--muted); font-size:18px; cursor:pointer}
-.pi-bot{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:8px}
-.pi-g{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--muted); font-size:13px}
-.pi-g input{width:68px; border:0; outline:0; background:transparent; font-family:var(--f-display); font-weight:600; font-size:18px; text-align:right; color:var(--ink)}
-.pi-vals{color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums}
+.pi-name{font-weight:600; font-size:14px; line-height:1.2; overflow-wrap:anywhere}
+.pi-del{flex:none; width:30px; height:30px; margin:-6px -6px 0 0; border:0; background:transparent; color:var(--muted); font-size:18px; cursor:pointer}
+.pi-bot{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:4px}
+.pi-g{display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0 8px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--muted); font-size:12.5px}
+.pi-g input{width:60px; border:0; outline:0; background:transparent; font-family:var(--f-display); font-weight:600; font-size:16px; text-align:right; color:var(--ink)}
+.pi-vals{color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
 .frow{display:flex; gap:6px; align-items:stretch}
 .frow .fitem{flex:1; min-width:0}
 .fstar{flex:none; width:48px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--muted); font-size:22px; line-height:1; cursor:pointer}
@@ -325,7 +325,7 @@ h2{font-size:18px; letter-spacing:.07em}
 .cbtn .cplus{margin-left:auto; flex:none; font-family:var(--f-display); font-size:28px; color:var(--accent); line-height:1}
 .cdel{flex:none; min-width:48px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--muted); font-size:16px; cursor:pointer; padding:0 8px}
 .cdel.sure{color:var(--danger); border-color:var(--danger); font-size:12px; font-weight:600}
-.pi-step{flex:none; width:36px; height:40px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); font-size:20px; cursor:pointer; color:var(--ink); padding:0}
+.pi-step{flex:none; width:32px; height:32px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); font-size:20px; cursor:pointer; color:var(--ink); padding:0}
 .pi-g.pc{padding:0 6px; gap:4px}
 .pi-g.pc input{width:52px; text-align:center}
 .combosave{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:stretch}
@@ -481,8 +481,8 @@ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood){animation:v
 .swatches{display:flex; flex-wrap:wrap; gap:10px}
 .sw-btn{width:34px; height:34px; border-radius:50%; border:2px solid var(--line); color:var(--muted); font-size:14px; cursor:pointer; padding:0}
 .sw-btn[aria-pressed="true"]{border-color:var(--ink); box-shadow:0 0 0 2px var(--bg)}
-.pi-g.pc{padding:3px; gap:2px; border-radius:999px; min-height:40px}
-.pi-g.pc .pi-step{width:32px; height:32px; border:0; border-radius:50%; background:var(--surface); color:var(--muted); font-size:18px; font-weight:400; line-height:1; display:inline-flex; align-items:center; justify-content:center; padding:0; transition:background .15s,color .15s,transform .1s}
+.pi-g.pc{padding:3px; gap:2px; border-radius:999px; min-height:32px}
+.pi-g.pc .pi-step{width:26px; height:26px; border:0; border-radius:50%; background:var(--surface); color:var(--muted); font-size:18px; font-weight:400; line-height:1; display:inline-flex; align-items:center; justify-content:center; padding:0; transition:background .15s,color .15s,transform .1s}
 .pi-g.pc .pi-step:active{background:var(--accent); color:var(--on-accent); transform:scale(.92)}
 .pi-g.pc input{width:46px; font-size:17px}
 .pi-g.pc > span{padding:0 10px 0 2px; font-size:13px}
@@ -492,3 +492,17 @@ body:not([data-view="home"]) :is(#panelTrack,#panelSplit,#panelFood){animation:v
 .cico{flex:none; width:48px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--muted); cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent}
 .cico:active{background:var(--surface)}
 .cico.add{background:var(--accent); color:var(--on-accent); border-color:transparent}
+
+/* Assiette : « Catégorie » et « Jour » ont exactement la même taille (iOS dessine le champ date plus haut sinon) */
+.food-add .pair{grid-template-columns:1fr 1fr; align-items:end}
+.food-add .sel,.food-add .inp.plain{height:48px; min-height:48px; width:100%; font-size:16px; line-height:1.2}
+.food-add .inp.plain input[type="date"]{-webkit-appearance:none; appearance:none; display:block; width:100%; min-width:0; height:46px; min-height:0; padding:0; margin:0; font-size:16px; line-height:46px; text-align:left; background:transparent}
+.food-add .inp.plain input[type="date"]::-webkit-date-and-time-value{text-align:left; min-height:0}
+.food-add .sel{-webkit-appearance:none; appearance:none; padding:0 34px 0 12px; text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+
+/* Assiette : les résultats de recherche (et l'aliment choisi) s'affichent juste sous la barre */
+.food-add .form>.searchbox{order:-5}
+.food-add .form>:is(#foodPick,#customBox){order:-4}
+.food-add .form.searching>:is(#foodList,#foodMore){order:-4}

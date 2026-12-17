@@ -2,7 +2,7 @@
    Stratégie « stale-while-revalidate » : on répond tout de suite avec la copie en cache,
    et on la met à jour en arrière-plan pour la prochaine ouverture.
    Changer CACHE (ex. "lkn-v4") force le renouvellement complet. */
-var CACHE = "lkn-v3";
+var CACHE = "lkn-v4";
 var LOCAL = [
   "./", "./index.html", "./app.css", "./themes.css", "./fonts.css", "./app.js", "./fb.js",
   "./manifest.webmanifest", "./logo.png", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
